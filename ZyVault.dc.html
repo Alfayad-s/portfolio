@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ZyVault project page</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=DM+Sans:wght@400;500;600&amp;family=Noto+Sans+Malayalam:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid #FFB020;outline-offset:3px}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.plus{transition:transform .2s ease}
+details[open] .plus{transform:rotate(45deg)}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+
+<div style="background:#F4F6FB;color:#12143A;font-family:'DM Sans',system-ui,sans-serif;font-size:17px;line-height:1.55;min-height:100%">
+<div style="max-width:1280px;margin:0 auto;padding:28px 32px 96px;box-sizing:border-box">
+
+<!-- top bar -->
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+<a href="#" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;background:#fff;border:1px solid #C9CEE3;border-radius:12px;text-decoration:none;font-weight:600;font-size:16px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12143A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+Back
+</a>
+<div style="display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;background:#CDF2E0;border-radius:12px;font-weight:600;font-size:15px">
+<span style="width:9px;height:9px;border-radius:50%;background:#12803F;display:inline-block"></span>
+Live &nbsp;·&nbsp; Android app for everyday rupees
+</div>
+</div>
+
+<!-- hero -->
+<div style="display:flex;flex-wrap:wrap;gap:56px;margin-top:56px;align-items:flex-start">
+
+<div style="flex:1 1 400px;min-width:0;max-width:540px">
+<h1 style="margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:clamp(64px,8.6vw,124px);line-height:.92;letter-spacing:-0.045em">ZyVault</h1>
+<p style="margin:24px 0 0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-0.02em;max-width:18ch">Take control of your money by talking.</p>
+<p style="margin:20px 0 0;max-width:46ch;color:#4B4F73;font-size:18px">A personal finance app for everyday rupees. Say or type what you spent, confirm the lines, and keep your records even when you are offline.</p>
+
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center">
+<a href="https://zyvault.clawdage.com" style="display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;background:{{accent}};color:#fff;border-radius:14px;text-decoration:none;font-weight:600">
+Visit live site
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>
+</a>
+<a href="#" style="display:inline-flex;align-items:center;min-height:52px;padding:0 12px;text-decoration:underline;text-underline-offset:5px;font-weight:600">All projects</a>
+</div>
+
+<div style="display:flex;gap:12px;align-items:flex-start;margin-top:32px;padding:14px 16px;border:1.5px dashed #12143A;border-radius:14px;max-width:46ch">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#12143A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z"></path><path d="M9 12l2.2 2.2L15.5 10"></path></svg>
+<span style="font-weight:500">ZyVault does not move or hold money. Paying someone still happens in your bank or UPI app.</span>
+</div>
+</div>
+
+<!-- demo: say it, confirm it -->
+<section aria-label="How a spoken line becomes ledger entries" style="flex:1.3 1 520px;min-width:0;background:#12143A;color:#fff;border-radius:32px;padding:32px;box-sizing:border-box">
+<div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:22px;letter-spacing:-0.01em">Say it in your language</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+<sc-for list="{{ langs }}" as="l" hint-placeholder-count="3">
+<button type="button" onClick="{{ l.pick }}" aria-pressed="{{ l.pressed }}" style="min-height:44px;padding:0 20px;border-radius:12px;border:1.5px solid #FFB020;font-size:16px;font-weight:600;background:{{ l.bg }};color:{{ l.fg }}">{{ l.label }}</button>
+</sc-for>
+</div>
+
+<div style="display:flex;align-items:center;gap:14px;margin-top:28px">
+<span style="flex:none;width:52px;height:52px;border-radius:50%;background:{{accent}};display:inline-flex;align-items:center;justify-content:center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+</span>
+<p style="margin:0;font-family:'Bricolage Grotesque','Noto Sans Malayalam',system-ui,sans-serif;font-weight:600;font-size:clamp(24px,2.6vw,32px);line-height:1.25;letter-spacing:-0.01em">“{{ spoken }}”</p>
+</div>
+
+<div style="margin:20px 0 20px 26px;width:2px;height:28px;background:#FFB020"></div>
+
+<div style="background:#F4F6FB;color:#12143A;border-radius:20px;padding:8px 24px 24px">
+<div style="padding:16px 0 12px;font-weight:600;border-bottom:1.5px solid #12143A">Confirm before saving</div>
+<div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #C9CEE3"><span style="font-weight:500">Tea</span><span style="font-variant-numeric:tabular-nums;font-weight:600">₹20</span></div>
+<div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #C9CEE3"><span style="font-weight:500">Auto</span><span style="font-variant-numeric:tabular-nums;font-weight:600">₹80</span></div>
+<div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1.5px solid #12143A"><span style="font-weight:500">Lunch</span><span style="font-variant-numeric:tabular-nums;font-weight:600">₹140</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px">
+<span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:30px;letter-spacing:-0.02em">₹240 <span style="font-family:'DM Sans',system-ui,sans-serif;font-size:15px;font-weight:500;color:#4B4F73;letter-spacing:0">today</span></span>
+<span style="display:inline-flex;align-items:center;min-height:44px;padding:0 24px;background:#FFB020;border-radius:12px;font-weight:600">Save 3 lines</span>
+</div>
+</div>
+</section>
+</div>
+
+<!-- facts strip -->
+<dl style="display:flex;flex-wrap:wrap;margin:64px 0 0;border-top:1.5px solid #12143A;border-bottom:1.5px solid #12143A">
+<div style="flex:2 1 260px;padding:20px 24px 20px 0"><dt style="color:#4B4F73;font-size:15px">Role</dt><dd style="margin:2px 0 0;font-weight:600;font-size:20px">Full-stack and Android developer</dd></div>
+<div style="flex:1 1 140px;padding:20px 24px;border-left:1px solid #C9CEE3"><dt style="color:#4B4F73;font-size:15px">Year</dt><dd style="margin:2px 0 0;font-weight:600;font-size:20px">2025</dd></div>
+<div style="flex:1 1 140px;padding:20px 24px;border-left:1px solid #C9CEE3"><dt style="color:#4B4F73;font-size:15px">Duration</dt><dd style="margin:2px 0 0;font-weight:600;font-size:20px">Ongoing</dd></div>
+<div style="flex:1 1 140px;padding:20px 0 20px 24px;border-left:1px solid #C9CEE3"><dt style="color:#4B4F73;font-size:15px">Status</dt><dd style="margin:2px 0 0;font-weight:600;font-size:20px">Live</dd></div>
+</dl>
+
+<!-- gallery -->
+<section style="margin-top:104px">
+<h2 style="margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:clamp(40px,5.6vw,72px);line-height:1;letter-spacing:-0.04em">Inside the app</h2>
+<p style="margin:16px 0 0;max-width:52ch;color:#4B4F73;font-size:19px">Five moments from a normal day: log, confirm, catch, plan, ask.</p>
+
+<div tabindex="0" role="region" aria-label="App screens, scroll sideways on small screens" style="display:flex;gap:24px;margin-top:40px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 28px">
+
+<!-- talk -->
+<figure style="flex:none;margin:0;width:220px;scroll-snap-align:start">
+<div style="height:440px;box-sizing:border-box;background:#fff;border:6px solid #12143A;border-radius:34px;padding:20px 16px;overflow:hidden;font-size:13px">
+<div style="font-weight:600;font-size:16px">Add spends</div>
+<div style="width:92px;height:92px;border-radius:50%;background:{{accent}};margin:34px auto 18px;display:flex;align-items:center;justify-content:center">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+</div>
+<div style="text-align:center;color:#4B4F73;font-weight:500">Listening…</div>
+<div style="margin-top:16px;padding:12px;background:#EEF0FB;border-radius:14px;font-weight:500;line-height:1.4">chai ke 20, auto ke 80, lunch ke 140</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;font-weight:600;font-size:12px">
+<span style="padding:6px 10px;border:1px solid #C9CEE3;border-radius:8px">English</span>
+<span style="padding:6px 10px;border:1px solid #C9CEE3;border-radius:8px">Malayalam</span>
+<span style="padding:6px 10px;background:#12143A;color:#fff;border-radius:8px">Hinglish</span>
+</div>
+</div>
+<figcaption style="margin-top:14px"><span style="font-weight:600">Talk or type.</span> <span style="color:#4B4F73">English, Malayalam or Hinglish.</span></figcaption>
+</figure>
+
+<!-- confirm -->
+<figure style="flex:none;margin:0;width:220px;scroll-snap-align:start">
+<div style="height:440px;box-sizing:border-box;background:#fff;border:6px solid #12143A;border-radius:34px;padding:20px 16px;overflow:hidden;font-size:13px">
+<div style="font-weight:600;font-size:16px">Confirm 3 lines</div>
+<div style="margin-top:18px;border-top:1.5px solid #12143A">
+<div style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #C9CEE3"><span style="width:18px;height:18px;border-radius:5px;background:{{accent}};display:inline-flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex:1;font-weight:500">Tea</span><span style="font-weight:600">₹20</span></div>
+<div style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #C9CEE3"><span style="width:18px;height:18px;border-radius:5px;background:{{accent}};display:inline-flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex:1;font-weight:500">Auto</span><span style="font-weight:600">₹80</span></div>
+<div style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1.5px solid #12143A"><span style="width:18px;height:18px;border-radius:5px;background:{{accent}};display:inline-flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex:1;font-weight:500">Lunch</span><span style="font-weight:600">₹140</span></div>
+</div>
+<div style="margin-top:20px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:34px;letter-spacing:-0.03em">₹240</div>
+<div style="margin-top:40px;text-align:center;padding:13px;background:#FFB020;border-radius:12px;font-weight:600;font-size:14px">Save</div>
+</div>
+<figcaption style="margin-top:14px"><span style="font-weight:600">Confirm lines.</span> <span style="color:#4B4F73">Nothing saves until you say so. Bills and bank statement PDFs work the same way.</span></figcaption>
+</figure>
+
+<!-- alerts -->
+<figure style="flex:none;margin:0;width:220px;scroll-snap-align:start">
+<div style="height:440px;box-sizing:border-box;background:#fff;border:6px solid #12143A;border-radius:34px;padding:20px 16px;overflow:hidden;font-size:13px">
+<div style="font-weight:600;font-size:16px">Caught on this phone</div>
+<div style="margin-top:18px;padding:12px;background:#EEF0FB;border-radius:14px">
+<div style="font-weight:600">UPI payment</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span style="font-weight:600;font-size:18px">₹250</span><span style="padding:6px 14px;background:{{accent}};color:#fff;border-radius:8px;font-weight:600">Add</span></div>
+</div>
+<div style="margin-top:10px;padding:12px;background:#EEF0FB;border-radius:14px">
+<div style="font-weight:600">Bank SMS debit</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span style="font-weight:600;font-size:18px">₹1,200</span><span style="padding:6px 14px;background:{{accent}};color:#fff;border-radius:8px;font-weight:600">Add</span></div>
+</div>
+<div style="margin-top:22px;color:#4B4F73;line-height:1.4">GPay, PhonePe, Paytm, BHIM and CRED alerts are read on the device.</div>
+</div>
+<figcaption style="margin-top:14px"><span style="font-weight:600">Catch alerts.</span> <span style="color:#4B4F73">Bank SMS and UPI alerts, handled on the phone.</span></figcaption>
+</figure>
+
+<!-- budgets -->
+<figure style="flex:none;margin:0;width:220px;scroll-snap-align:start">
+<div style="height:440px;box-sizing:border-box;background:#fff;border:6px solid #12143A;border-radius:34px;padding:20px 16px;overflow:hidden;font-size:13px">
+<div style="font-weight:600;font-size:16px">Budgets and goals</div>
+<div style="margin-top:20px;font-weight:600;display:flex;justify-content:space-between"><span>Food</span><span style="font-weight:500;color:#4B4F73">₹4,860 of ₹6,500</span></div>
+<div style="height:10px;background:#E3E6F3;border-radius:5px;margin-top:8px"><div style="width:75%;height:10px;background:{{accent}};border-radius:5px"></div></div>
+<div style="margin-top:20px;font-weight:600;display:flex;justify-content:space-between"><span>Travel</span><span style="font-weight:500;color:#4B4F73">₹1,100 of ₹3,000</span></div>
+<div style="height:10px;background:#E3E6F3;border-radius:5px;margin-top:8px"><div style="width:37%;height:10px;background:{{accent}};border-radius:5px"></div></div>
+<div style="margin-top:20px;font-weight:600;display:flex;justify-content:space-between"><span>Savings goal</span><span style="font-weight:500;color:#4B4F73">₹18,000 of ₹30,000</span></div>
+<div style="height:10px;background:#E3E6F3;border-radius:5px;margin-top:8px"><div style="width:60%;height:10px;background:#12803F;border-radius:5px"></div></div>
+<div style="margin-top:26px;padding:12px;background:#FFF3D6;border-radius:14px;font-weight:500;line-height:1.4">Reminder: debt payment due on the 5th.</div>
+</div>
+<figcaption style="margin-top:14px"><span style="font-weight:600">Plan ahead.</span> <span style="color:#4B4F73">Budgets, savings goals, reminders and debt tracking.</span></figcaption>
+</figure>
+
+<!-- chat -->
+<figure style="flex:none;margin:0;width:220px;scroll-snap-align:start">
+<div style="height:440px;box-sizing:border-box;background:#fff;border:6px solid #12143A;border-radius:34px;padding:20px 16px;overflow:hidden;font-size:13px">
+<div style="font-weight:600;font-size:16px">Ask about your month</div>
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:20px;line-height:1.4">
+<div style="align-self:flex-end;max-width:88%;padding:10px 12px;background:{{accent}};color:#fff;border-radius:14px 14px 4px 14px">How much did I spend on food this month?</div>
+<div style="align-self:flex-start;max-width:88%;padding:10px 12px;background:#EEF0FB;border-radius:14px 14px 14px 4px">₹4,860 so far. That is 75% of your food budget.</div>
+</div>
+<div style="margin-top:24px;padding:14px;background:#CDF2E0;border-radius:14px">
+<div style="font-weight:500">Safe to spend today</div>
+<div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:32px;letter-spacing:-0.03em">₹620</div>
+</div>
+</div>
+<figcaption style="margin-top:14px"><span style="font-weight:600">Ask the chat.</span> <span style="color:#4B4F73">Charts, forecast and safe-to-spend estimates.</span></figcaption>
+</figure>
+</div>
+</section>
+
+<!-- features as a ledger -->
+<section style="margin-top:88px">
+<h2 style="margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:clamp(40px,5.6vw,72px);line-height:1;letter-spacing:-0.04em">What it does</h2>
+<div style="margin-top:36px;background:#fff;border-radius:24px;padding:8px 32px 8px 36px;border-left:6px solid #FFB020">
+<sc-for list="{{ ledger }}" as="r" hint-placeholder-count="6">
+<div style="display:flex;flex-wrap:wrap;gap:6px 40px;padding:20px 0;border-bottom:1px solid #DDE1F0">
+<div style="flex:1 1 220px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:24px;letter-spacing:-0.02em">{{ r.name }}</div>
+<div style="flex:2 1 320px;font-size:18px;color:#2A2D55">{{ r.detail }}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- stack as a flow -->
+<section style="margin-top:104px">
+<h2 style="margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:clamp(40px,5.6vw,72px);line-height:1;letter-spacing:-0.04em">How it fits together</h2>
+<div style="display:flex;flex-wrap:wrap;align-items:stretch;gap:16px;margin-top:40px">
+
+<div style="flex:1 1 240px;background:#fff;border:1.5px solid #12143A;border-radius:20px;padding:24px">
+<div style="font-weight:600;font-size:15px;color:#4B4F73">On the phone</div>
+<div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:34px;letter-spacing:-0.03em;margin-top:4px">Flutter</div>
+<div style="margin-top:6px;font-weight:600">Android app</div>
+<p style="margin:12px 0 0;color:#4B4F73;line-height:1.45">Reads bank SMS and UPI alerts on the device and keeps records offline.</p>
+</div>
+
+<div style="flex:none;align-self:center;display:flex">
+<svg width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="#12143A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h34M28 4l8 8-8 8"></path></svg>
+</div>
+
+<div style="flex:1 1 240px;background:{{accent}};color:#fff;border-radius:20px;padding:24px">
+<div style="font-weight:600;font-size:15px;color:#DADDFF">The API</div>
+<div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:34px;letter-spacing:-0.03em;margin-top:4px">Nest.js</div>
+<p style="margin:12px 0 0;color:#EEF0FF;line-height:1.45">The backend the app talks to.</p>
+</div>
+
+<div style="flex:none;align-self:center;display:flex">
+<svg width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="#12143A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h34M28 4l8 8-8 8"></path></svg>
+</div>
+
+<div style="flex:1 1 240px;background:#fff;border:1.5px solid #12143A;border-radius:20px;padding:24px">
+<div style="font-weight:600;font-size:15px;color:#4B4F73">Data</div>
+<div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:34px;letter-spacing:-0.03em;margin-top:4px;line-height:1.1">PostgreSQL<br>Redis<br>Supabase</div>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:16px;padding:20px 24px;background:#EEF0FB;border-radius:20px">
+<span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:28px;letter-spacing:-0.03em">Next.js</span>
+<span style="color:#2A2D55;font-size:18px">The product website, where people learn about ZyVault and download the Android app directly.</span>
+</div>
+</section>
+
+<!-- outcomes + q&a -->
+<section style="display:flex;flex-wrap:wrap;gap:56px;margin-top:104px;align-items:flex-start">
+
+<div style="flex:1 1 340px;min-width:0;max-width:460px;background:{{accent}};color:#fff;border-radius:32px;padding:36px">
+<h2 style="margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:44px;line-height:1;letter-spacing:-0.04em">Outcomes</h2>
+<a href="https://zyvault.clawdage.com" style="display:block;margin-top:28px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-0.02em;color:#FFB020;text-decoration:none;word-break:break-word">zyvault.clawdage.com</a>
+<p style="margin:6px 0 0;color:#EEF0FF">Live product site.</p>
+<div style="margin:24px 0;border-top:1px solid #6B74F5"></div>
+<p style="margin:0;font-weight:600;font-size:19px">Direct Android download</p>
+<p style="margin:4px 0 0;color:#EEF0FF">The app is available from the site.</p>
+<div style="margin:24px 0;border-top:1px solid #6B74F5"></div>
+<p style="margin:0;font-weight:600;font-size:19px">One full stack</p>
+<p style="margin:4px 0 0;color:#EEF0FF">Flutter, Nest.js, PostgreSQL, Redis, Supabase and Next.js.</p>
+</div>
+
+<div style="flex:2 1 480px;min-width:0">
+<h2 style="margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:clamp(40px,5.6vw,72px);line-height:1;letter-spacing:-0.04em">Questions</h2>
+<div style="margin-top:32px;border-top:1.5px solid #12143A">
+
+<details open="" style="border-bottom:1px solid #C9CEE3">
+<summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:22px 0;font-size:20px;font-weight:600">Does ZyVault move or hold money?
+<svg class="plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#12143A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M12 5v14M5 12h14"></path></svg></summary>
+<p style="margin:0 0 24px;max-width:60ch;color:#2A2D55">No. It is a personal ledger for cash and bank accounts you add yourself. Paying someone still happens in your bank or UPI app.</p>
+</details>
+
+<details style="border-bottom:1px solid #C9CEE3">
+<summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:22px 0;font-size:20px;font-weight:600">Which platforms is ZyVault on?
+<svg class="plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#12143A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M12 5v14M5 12h14"></path></svg></summary>
+<p style="margin:0 0 24px;max-width:60ch;color:#2A2D55">The app is on Android, available for direct download from the product website.</p>
+</details>
+
+<details style="border-bottom:1px solid #C9CEE3">
+<summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:22px 0;font-size:20px;font-weight:600">What stack did you use?
+<svg class="plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#12143A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M12 5v14M5 12h14"></path></svg></summary>
+<p style="margin:0 0 24px;max-width:60ch;color:#2A2D55">Flutter for the Android app, a Nest.js backend with PostgreSQL, Redis and Supabase, and a Next.js product website.</p>
+</details>
+
+<details style="border-bottom:1px solid #C9CEE3">
+<summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:22px 0;font-size:20px;font-weight:600">How do spends get added?
+<svg class="plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#12143A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M12 5v14M5 12h14"></path></svg></summary>
+<p style="margin:0 0 24px;max-width:60ch;color:#2A2D55">Speak or type in English, Malayalam or Hinglish and confirm the lines before they save. You can also import a bill photo or bank statement PDF, and ZyVault catches bank SMS and UPI alerts on the phone.</p>
+</details>
+
+<details style="border-bottom:1.5px solid #12143A">
+<summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:22px 0;font-size:20px;font-weight:600">Does it work offline?
+<svg class="plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#12143A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M12 5v14M5 12h14"></path></svg></summary>
+<p style="margin:0 0 24px;max-width:60ch;color:#2A2D55">Yes. Your records stay available even when you are offline.</p>
+</details>
+</div>
+</div>
+</section>
+
+<!-- footer cta -->
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:96px">
+<a href="https://zyvault.clawdage.com" style="display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:{{accent}};color:#fff;border-radius:14px;text-decoration:none;font-weight:600">Visit live site</a>
+<a href="#" style="display:inline-flex;align-items:center;min-height:52px;padding:0 12px;text-decoration:underline;text-underline-offset:5px;font-weight:600">All projects</a>
+</div>
+
+</div>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F3BF0","options":["#2F3BF0","#0E7C66","#7B3FF2","#D6336C"]},"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: 0 };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#2F3BF0';
+    const cur = this.state.lang;
+    const defs = [
+      { label: 'English', spoken: 'Chai 20, auto 80, lunch 140' },
+      { label: 'Malayalam', spoken: 'ചായ 20, ഓട്ടോ 80, ഉച്ചഭക്ഷണം 140' },
+      { label: 'Hinglish', spoken: 'chai ke 20, auto ke 80, lunch ke 140' }
+    ];
+    const langs = defs.map((d, i) => ({
+      label: d.label,
+      pressed: i === cur ? 'true' : 'false',
+      bg: i === cur ? '#FFB020' : 'transparent',
+      fg: i === cur ? '#12143A' : '#FFFFFF',
+      pick: () => this.setState({ lang: i })
+    }));
+    const ledger = [
+      { name: 'Speak or type', detail: 'Say what you spent in English, Malayalam or Hinglish, then confirm the lines before they save.' },
+      { name: 'Import', detail: 'Bring in a bill photo or a bank statement PDF, with a confirm step before anything is saved.' },
+      { name: 'Catch alerts', detail: 'Bank SMS and GPay, PhonePe, Paytm, BHIM and CRED alerts are read on the device.' },
+      { name: 'Plan', detail: 'Budgets, savings goals, plans, reminders and debt tracking in one place.' },
+      { name: 'Ask', detail: 'Chat Q&A, charts, a forecast and safe-to-spend estimates for your month.' },
+      { name: 'Work offline', detail: 'Your records stay available even when you have no connection.' }
+    ];
+    return { accent, langs, ledger, spoken: defs[cur].spoken };
+  }
+}
+</script>
+</body>
+</html>

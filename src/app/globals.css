@@ -39,6 +39,11 @@ body::-webkit-scrollbar {
   .home-layout {
     grid-template-rows: auto auto auto;
   }
+
+  .project-layout {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
+  }
 }
 
 /* Tall desktop only: fill the viewport, grow cards, and scale content to match. */

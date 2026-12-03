@@ -5,6 +5,8 @@ import GoogleAnalytics from "@/components/GoogleAnalytics";
 import TapSound from "@/components/TapSound";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
+import { getAllProjects } from "@/data/projectsData";
+import { getProjectsItemListJsonLd } from "@/lib/project-seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,7 +31,7 @@ export const metadata = {
     default: "Alfayad Shameer (Fayad) | Full-Stack & Mobile App Developer in Bengaluru",
     template: "%s | Alfayad Shameer"
   },
-  description: "Alfayad Shameer (Fayad / Alfayad S) is a full-stack and mobile app developer in Bengaluru at Codeteak Technologies, from Alappuzha, Kerala. Hire for web development, React Native apps, UI/UX, APIs, AI integration, and budget-friendly product builds.",
+  description: "Alfayad Shameer (Fayad / Alfayad S) is a full-stack and mobile app developer in Bengaluru. Builder of HybridPro and ZyVault. Hire for web development, Flutter/React Native apps, UI/UX, APIs, AI integration, and budget-friendly product builds.",
   keywords: [
     "Alfayad Shameer",
     "Alfayad",
@@ -65,6 +67,13 @@ export const metadata = {
     "MongoDB",
     "Alappuzha Developer",
     "Kerala Developer",
+    "HybridPro",
+    "Hybrid Pro fitness app",
+    "ZyVault",
+    "ZyVault expense app",
+    "Flutter developer Bengaluru",
+    "Nest.js developer",
+    "Portfolio projects Alfayad",
   ],
   authors: [{ name: "Alfayad Shameer", url: "https://alfayad.clawdage.com" }],
   creator: "Alfayad Shameer",
@@ -120,7 +129,7 @@ export const metadata = {
     title: "Alfayad Shameer (Fayad) | Full-Stack & Mobile App Developer in Bengaluru",
     description: "Alfayad Shameer (Fayad / Alfayad S) builds web apps, mobile apps, and AI products in Bengaluru. Hire for MERN, React Native, UI/UX, APIs, and budget-friendly development.",
     images: ["/og-image.png"],
-    creator: "@alfayad",
+    creator: "@alfayad_shameer",
   },
   robots: {
     index: true,
@@ -220,9 +229,14 @@ export default function RootLayout({ children }) {
       "TypeScript",
       "React",
       "React Native",
+      "Flutter",
       "Node.js",
       "Next.js",
+      "Nest.js",
       "MongoDB",
+      "PostgreSQL",
+      "Supabase",
+      "Redis",
       "Express",
       "AI Integration",
       "Web Development",
@@ -234,6 +248,8 @@ export default function RootLayout({ children }) {
       "Freelance Web Development",
       "Budget Web Development",
       "Affordable App Development",
+      "HybridPro",
+      "ZyVault",
     ],
     knowsLanguage: ["English", "Malayalam"],
     makesOffer: [
@@ -285,11 +301,11 @@ export default function RootLayout({ children }) {
     ],
     sameAs: [
       "https://github.com/Alfayad-s",
-      "https://linkedin.com/in/alfayad",
+      "https://www.linkedin.com/in/alfayad",
       "https://www.upwork.com/freelancers/~01a7a783248f424c71",
-      "https://x.com/alfayad",
-      "https://instagram.com/alfayads",
-      "https://facebook.com/alfayad",
+      "https://x.com/alfayad_shameer",
+      "https://instagram.com/f.aydh",
+      "https://www.facebook.com/share/1K6LYL2B4w/",
       "https://hirefayad.vercel.app",
     ],
   };
@@ -332,6 +348,8 @@ export default function RootLayout({ children }) {
     about: { "@id": "https://alfayad.clawdage.com/#person" },
   };
 
+  const projectsListSchema = getProjectsItemListJsonLd(getAllProjects());
+
   return (
     <html lang="en">
       <head>
@@ -347,6 +365,13 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(personSchema),
+          }}
+        />
+        <Script
+          id="projects-list-schema"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(projectsListSchema),
           }}
         />
         <Script

@@ -3,12 +3,14 @@ import { findInviteLink } from "@/lib/invite-links";
 
 export const dynamic = "force-dynamic";
 
+const SITE = "https://alfayad.clawdage.com";
+
 const shareImage = {
-  url: "/testimonial-og-image.png",
-  width: 1672,
-  height: 941,
+  url: `${SITE}/testimonial-og.jpg`,
+  width: 1200,
+  height: 630,
   alt: "How was your experience working with Alfayad?",
-  type: "image/png",
+  type: "image/jpeg",
 };
 
 function customerName(link) {
@@ -19,7 +21,13 @@ function customerName(link) {
 
 export async function generateMetadata({ params }) {
   const { token } = await params;
-  const link = await findInviteLink(token);
+  let link = null;
+  try {
+    link = await findInviteLink(token);
+  } catch {
+    link = null;
+  }
+
   const name = customerName(link);
   const title = name
     ? `${name}, how was your experience with Alfayad?`
@@ -27,16 +35,31 @@ export async function generateMetadata({ params }) {
   const description = name
     ? `${name}, your honest feedback helps Alfayad grow and serve you better. Share a short testimonial about working together.`
     : "Your honest feedback helps Alfayad grow and serve you better. Share a short testimonial about working together.";
+  const pageUrl = `${SITE}/testimonials/${token}`;
 
   return {
     title,
     description,
-    robots: { index: false, follow: false },
+    metadataBase: new URL(SITE),
+    alternates: {
+      canonical: pageUrl,
+    },
+    // Keep invite links out of search, but still expose OG tags for chat previews.
+    robots: {
+      index: false,
+      follow: false,
+      nocache: false,
+      googleBot: {
+        index: false,
+        follow: false,
+      },
+    },
     openGraph: {
       title,
       description,
-      url: `/testimonials/${token}`,
-      siteName: "Alfayad",
+      url: pageUrl,
+      siteName: "Alfayad Shameer",
+      locale: "en_US",
       type: "website",
       images: [shareImage],
     },

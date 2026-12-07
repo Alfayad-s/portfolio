@@ -70,6 +70,7 @@ export default async function Landing() {
                 width={1024}
                 height={1536}
                 priority
+                sizes="(min-width: 1536px) 208px, (min-width: 1280px) 176px, (min-width: 1024px) 144px, 112px"
                 className="home-hero-avatar size-28 rounded-full object-cover object-[center_30%] shadow-[0_24px_40px_-24px_rgba(0,0,0,0.55)] ring-[5px] ring-white lg:size-36 xl:size-44 2xl:size-52"
               />
               <span className="absolute top-3 right-1 size-3.5 rounded-full bg-neutral-300 ring-[5px] ring-[#e6e6e6] lg:top-4 xl:size-4" />
@@ -79,32 +80,12 @@ export default async function Landing() {
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-neutral-800 xl:text-base">
                 <span className="flex flex-wrap items-center gap-x-2 gap-y-1 tracking-[0.04em]">
                   <span className="size-2 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.16)]" />
-                  <span>MERN</span>
-                  <span className="text-neutral-300" aria-hidden>
-                    |
-                  </span>
-                  <span className="text-neutral-500">AI</span>
-                  <span className="text-neutral-300" aria-hidden>
-                    |
-                  </span>
-                  <span className="text-neutral-500">WEB</span>
-                  <span className="text-neutral-300" aria-hidden>
-                    |
-                  </span>
-                  <span className="text-neutral-500">Apps</span>
-                  <span className="text-neutral-300" aria-hidden>
-                    |
-                  </span>
-                  <span>Developer</span>
+                  Full-stack software engineer
                 </span>
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
                 <h1 className="home-hero-title text-4xl leading-[0.95] font-extrabold tracking-[-0.045em] text-neutral-950 sm:text-5xl lg:text-[3.4rem] xl:text-[4.25rem] 2xl:text-[5rem]">
-                  Hi, I’m Alfayad
-                  <span className="sr-only">
-                    {" "}
-                    Shameer (Fayad) — full-stack and mobile app developer in Bengaluru
-                  </span>
+                  Alfayad Shameer
                 </h1>
                 <nav aria-label="Social media" className="flex items-center gap-1 xl:gap-1.5">
                   {socials.map(({ name, href, Icon }) => (
@@ -125,16 +106,14 @@ export default async function Landing() {
 
               <div className="mt-4 flex flex-wrap items-center gap-3 sm:gap-4 xl:mt-6">
                 <a
-                  href="https://www.linkedin.com/in/alfayad"
-                  target="_blank"
-                  rel="noreferrer"
+                  href="#projects"
                   className="inline-flex items-center gap-2 rounded-full bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-800 xl:px-6 xl:py-3 xl:text-base"
                 >
-                  Show More About Me
+                  View Case Studies
                   <ArrowRight className="size-4 xl:size-5" />
                 </a>
                 <a
-                  href="/resume/resume.pdf"
+                  href="/resume/Resume_1_Alfayad.pdf"
                   download
                   className="inline-flex items-center gap-2 px-1 py-2.5 text-sm font-medium text-neutral-900 transition hover:text-neutral-600 xl:text-base"
                 >

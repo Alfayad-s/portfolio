@@ -14,7 +14,7 @@ export default function ProjectCard({ project, className = "" }) {
         src={project.image}
         alt={`${project.title} preview`}
         fill
-        sizes="(min-width: 1536px) 480px, (min-width: 1024px) 360px, 100vw"
+        sizes="(min-width: 1536px) 480px, (min-width: 1024px) 360px, (min-width: 640px) 210px, calc(100vw - 48px)"
         className="object-cover object-center transition duration-500 group-hover:scale-[1.03]"
       />
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black via-black/80 to-transparent px-4 pt-16 pb-4 xl:gap-4 xl:px-5 xl:pb-5 2xl:px-6 2xl:pb-6">

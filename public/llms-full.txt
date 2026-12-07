@@ -1,6 +1,6 @@
 # Alfayad Shameer
 
-Alfayad Shameer (also known as Fayad, Alfayad, Alfayad S, and Alfayad-s) is a full-stack and mobile app developer and UI/UX designer currently working in Bengaluru at Codeteak Technologies. He is from Alappuzha, Kerala, India. His portfolio is https://alfayad.clawdage.com.
+Alfayad Shameer (also known as Fayad, Alfayad, Alfayad S, and Alfayad-s) is a full-stack software engineer currently working in Bengaluru at Codeteak Technologies. He is from Alappuzha, Kerala, India. His portfolio is https://alfayad.clawdage.com.
 
 ## Names
 
@@ -9,9 +9,9 @@ Alfayad Shameer (also known as Fayad, Alfayad, Alfayad S, and Alfayad-s) is a fu
 
 ## Work
 
-- Codeteak Technologies (https://codeteak.com), on-site in Bengaluru; company also in Dubai. Full-stack developer and UI/UX designer. He designs the interface and builds the web and mobile products with the team. Started April 2025.
-- Freelance full-stack and mobile product work, remote. Includes APIs, payments, and budget-friendly website and app builds.
-- Brototype internship, MERN stack, January 2024 to December 2025.
+- Codeteak Technologies (https://codeteak.com), on-site in Bengaluru; company also in Dubai. Senior Full-Stack Developer since April 2025. Leads web and mobile development across architecture, REST APIs, database design, and deployment.
+- Freelance software developer since January 2023, remote. Includes APIs, payments, and budget-friendly website and app builds.
+- Brototype internship, MERN stack, January 2024 to January 2025.
 
 He is open for freelance work from Bengaluru and remotely. Email alfayadshameer056@gmail.com or book at https://hirefayad.vercel.app.
 

@@ -9,7 +9,7 @@ const earlier = [
   {
     name: "Brototype",
     role: "Intern",
-    when: "Jan 2024 – Dec 2025",
+    when: "Jan 2024 – Jan 2025",
     description:
       "Offline internship building and managing full-stack apps with the MERN stack, alongside a team.",
     image: "/brototype-logo.png",
@@ -17,7 +17,7 @@ const earlier = [
   {
     name: "Freelance",
     role: "Full-Stack Developer",
-    when: "Jan 2024 – Present",
+    when: "Jan 2023 – Present",
     description:
       "Remote product work from the interface through the backend, including APIs and payments.",
     image: "/freelance-logo.png",
@@ -89,14 +89,16 @@ export default function CurrentCompany() {
               Codeteak
             </span>
             <span className="block truncate text-sm text-neutral-500 xl:text-base">
-              Full-stack, mobile & UI/UX
+              Senior Full-Stack Developer
             </span>
           </span>
         </a>
         <p className="mt-2.5 text-[13px] leading-snug text-neutral-500 xl:text-sm 2xl:text-base">
-          Currently working in Bengaluru at Codeteak Technologies. Product
-          studio based in Bengaluru, now also in Dubai. I design the interface
-          and build the web and mobile products with the team.
+          I lead web and mobile development at Codeteak in Bengaluru, from
+          frontend architecture and database design to deployment. For
+          {" "}<a href="https://yaadro.ae" className="underline underline-offset-2">Yaadro</a>,
+          I designed a multi-tenant delivery platform with role-based access
+          for shops, administrators and customers.
         </p>
         <div
           className="mt-2.5 flex items-end gap-6"

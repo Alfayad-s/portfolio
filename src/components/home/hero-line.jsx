@@ -5,12 +5,12 @@ import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 
 const parts = [
-  { kind: "text", value: "I design " },
-  { kind: "word", id: "design", emoji: "🎨", label: "digital experiences," },
-  { kind: "text", value: " build " },
-  { kind: "word", id: "code", emoji: "💻", label: "full-stack products," },
-  { kind: "text", value: " and explore " },
-  { kind: "word", id: "explore", emoji: "🤖", label: "intelligent software." },
+  { kind: "text", value: "I build " },
+  { kind: "word", id: "design", emoji: "🎨", label: "web platforms," },
+  { kind: "text", value: " ship " },
+  { kind: "word", id: "code", emoji: "💻", label: "mobile apps," },
+  { kind: "text", value: " and design " },
+  { kind: "word", id: "explore", emoji: "🤖", label: "backend systems." },
 ];
 
 const MAP_SRC =
@@ -104,10 +104,9 @@ export default function HeroLine() {
         ) : null}
       </div>
 
-      <p className="sr-only">
-        Alfayad Shameer, also known as Fayad and Alfayad S, offers web
-        development, mobile app development, UI/UX, and budget-friendly product
-        builds in Bengaluru and remotely.
+      <p className="mt-3 text-sm leading-relaxed text-neutral-600 xl:text-base">
+        I built HybridPro and ZyVault using Next.js, NestJS, Flutter and PostgreSQL.
+        My work spans TypeScript, REST APIs, multi-tenant SaaS and AWS deployments.
       </p>
     </div>
   );

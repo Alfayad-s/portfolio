@@ -37,25 +37,29 @@ This document explains how to set up and use the SEO and Analytics features in y
 ### 1. Verify Your Website
 
 1. Go to [Google Search Console](https://search.google.com/search-console)
-2. Add your website property
+2. Add the URL-prefix property `https://alfayad.clawdage.com/`
 3. Choose verification method (HTML tag recommended)
 4. Get your verification code
 
 ### 2. Add Verification Code
 
-Update the verification code in `src/app/layout.js`:
-
-```javascript
-verification: {
-  google: "your-verification-code-here",
-},
-```
+Set `GOOGLE_SITE_VERIFICATION` in the Vercel production environment, using the content value provided by Search Console. Redeploy and complete verification. Skip the tag if the property is already verified through DNS.
 
 ### 3. Submit Sitemap
 
 After verification:
 1. Go to "Sitemaps" section in Google Search Console
-2. Submit: `https://yourdomain.com/sitemap.xml`
+2. Submit: `https://alfayad.clawdage.com/sitemap.xml`
+
+---
+
+### 4. Measure branded search
+
+Use URL Inspection for the homepage and both case studies. Review their indexing status and Google-selected canonical. In Performance, filter to India and check `Alfayad Shameer`, `Alfayad Shameer developer`, and `Alfayad S` over the past 28 and 90 days.
+
+### 5. Restore the legacy Vercel redirect
+
+The host-based redirect in `vercel.json` requires `alfayad.vercel.app` to resolve to this Vercel project. Reattach the old hostname if it is available to your project, deploy, and verify that both the root and project URLs forward to the matching paths on `alfayad.clawdage.com`.
 
 ---
 
@@ -63,9 +67,8 @@ After verification:
 
 Your sitemap is automatically generated at `/sitemap.xml`. It includes:
 
-- All static pages (Home, Work, Resume, Services, Contact)
-- All dynamic project pages
-- Proper priorities and update frequencies
+- The portfolio homepage and each published project case study.
+- Modification dates may be added when they reflect significant content updates.
 
 **View your sitemap:** Visit `/sitemap.xml` on your website
 
@@ -91,7 +94,7 @@ Update the OG image in metadata:
 openGraph: {
   images: [
     {
-      url: "https://alfayad.vercel.app/your-custom-og-image.png",
+      url: "https://alfayad.clawdage.com/your-custom-og-image.png",
       width: 1200,
       height: 630,
     },
@@ -145,7 +148,7 @@ Structured data is automatically added to all pages:
   "@type": "Person",
   "name": "Alfayad Shameer",
   "jobTitle": "Full-Stack Developer & AI Specialist",
-  "url": "https://alfayad.vercel.app",
+  "url": "https://alfayad.clawdage.com",
   "knowsAbout": ["JavaScript", "React", "Node.js", ...]
 }
 ```
@@ -261,7 +264,7 @@ verification: {
 For multi-language support:
 ```javascript
 alternates: {
-  canonical: "https://alfayad.vercel.app",
+  canonical: "https://alfayad.clawdage.com",
   languages: {
     'en-US': '/en-US',
     'ar-AE': '/ar-AE',

@@ -474,9 +474,9 @@ export default function HybridproDetail() {
               <p className="m-0 font-semibold">Android and iOS tracker app</p>
               <p className="mt-1 mb-0 text-[#C9CBC2]">Built for Hybrid Pro clients.</p>
               <div className="my-7 border-t border-[#3A3C38]" />
-              <p className="m-0 font-semibold">One stack from web to database</p>
+              <p className="m-0 font-semibold">Role-specific coaching workflows</p>
               <p className="mt-1 mb-0 text-[#C9CBC2]">
-                Next.js, Nest.js, Supabase, Redis, PostgreSQL, Flutter.
+                Trainers assign workouts and meals. Members can log their activity and track progress in the app.
               </p>
             </div>
           </div>

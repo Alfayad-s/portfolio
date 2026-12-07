@@ -685,9 +685,9 @@ export default function ZyvaultDetail() {
             <p className="m-0 text-[19px] font-semibold">Direct Android download</p>
             <p className="mt-1 mb-0 text-[#EEF0FF]">The app is available from the site.</p>
             <div className="my-6 border-t border-[#6B74F5]" />
-            <p className="m-0 text-[19px] font-semibold">One full stack</p>
+            <p className="m-0 text-[19px] font-semibold">Independent web and API deployments</p>
             <p className="mt-1 mb-0 text-[#EEF0FF]">
-              Flutter, Nest.js, PostgreSQL, Redis, Supabase and Next.js.
+              The Next.js frontend runs on Vercel and the modular NestJS API runs on Railway, with PostgreSQL hosted on Supabase.
             </p>
           </div>
 

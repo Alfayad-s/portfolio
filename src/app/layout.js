@@ -18,63 +18,22 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const profileTitle = "Alfayad Shameer | Full-Stack Software Engineer in Bengaluru";
+const profileDescription =
+  "Alfayad Shameer builds web, mobile and multi-tenant SaaS products with TypeScript, Next.js, NestJS, Flutter and PostgreSQL. See HybridPro, ZyVault and Yaadro.";
+
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   themeColor: "#e6e6e6",
 };
 
 export const metadata = {
   title: {
-    default: "Alfayad Shameer (Fayad) | Full-Stack & Mobile App Developer in Bengaluru",
+    default: profileTitle,
     template: "%s | Alfayad Shameer"
   },
-  description: "Alfayad Shameer (Fayad / Alfayad S) is a full-stack and mobile app developer in Bengaluru. Builder of HybridPro and ZyVault. Hire for web development, Flutter/React Native apps, UI/UX, APIs, AI integration, and budget-friendly product builds.",
-  keywords: [
-    "Alfayad Shameer",
-    "Alfayad",
-    "Alfayad S",
-    "Alfayad-s",
-    "Fayad",
-    "Full-Stack Developer",
-    "Full-Stack Developer Bengaluru",
-    "Full-Stack Developer Bangalore",
-    "Full-Stack Developer Kerala",
-    "Mobile App Developer",
-    "Mobile App Developer Bengaluru",
-    "React Native Developer",
-    "React Developer",
-    "Next.js Developer",
-    "MERN Developer",
-    "MERN Developer Bengaluru",
-    "UI/UX Designer",
-    "Freelance Developer",
-    "Freelance Developer Bengaluru",
-    "Hire Developer Bengaluru",
-    "Web Development",
-    "Mobile App Development",
-    "Budget Web Development",
-    "Affordable App Development",
-    "Custom Software Development",
-    "API Development",
-    "AI Integration",
-    "Codeteak Technologies",
-    "JavaScript",
-    "TypeScript",
-    "Node.js",
-    "MongoDB",
-    "Alappuzha Developer",
-    "Kerala Developer",
-    "HybridPro",
-    "Hybrid Pro fitness app",
-    "ZyVault",
-    "ZyVault expense app",
-    "Flutter developer Bengaluru",
-    "Nest.js developer",
-    "Portfolio projects Alfayad",
-  ],
+  description: profileDescription,
   authors: [{ name: "Alfayad Shameer", url: "https://alfayad.clawdage.com" }],
   creator: "Alfayad Shameer",
   publisher: "Alfayad Shameer",
@@ -101,8 +60,8 @@ export const metadata = {
     shortcut: ["/favicon.ico"],
   },
   openGraph: {
-    title: "Alfayad Shameer (Fayad) | Full-Stack & Mobile App Developer in Bengaluru",
-    description: "Alfayad Shameer (Fayad / Alfayad S) builds web apps, mobile apps, and AI products in Bengaluru. Hire for MERN, React Native, UI/UX, APIs, and budget-friendly development.",
+    title: profileTitle,
+    description: profileDescription,
     url: "https://alfayad.clawdage.com",
     siteName: "Alfayad Shameer · alfayad.clawdage.com",
     images: [
@@ -126,8 +85,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Alfayad Shameer (Fayad) | Full-Stack & Mobile App Developer in Bengaluru",
-    description: "Alfayad Shameer (Fayad / Alfayad S) builds web apps, mobile apps, and AI products in Bengaluru. Hire for MERN, React Native, UI/UX, APIs, and budget-friendly development.",
+    title: profileTitle,
+    description: profileDescription,
     images: ["/og-image.png"],
     creator: "@alfayad_shameer",
   },
@@ -141,6 +100,9 @@ export const metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
+  },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
   },
   category: "technology",
 };
@@ -159,8 +121,7 @@ export default function RootLayout({ children }) {
       "Alfayad Shameer Portfolio",
     ],
     url: "https://alfayad.clawdage.com",
-    description:
-      "Portfolio of Alfayad Shameer (Fayad) — full-stack and mobile app developer in Bengaluru offering web development, React Native apps, UI/UX, APIs, and budget-friendly product builds.",
+    description: profileDescription,
     inLanguage: "en",
     publisher: { "@id": "https://alfayad.clawdage.com/#person" },
     author: { "@id": "https://alfayad.clawdage.com/#person" },
@@ -172,7 +133,7 @@ export default function RootLayout({ children }) {
     "@id": "https://alfayad.clawdage.com/#person",
     name: "Alfayad Shameer",
     alternateName: ["Fayad", "Alfayad", "Alfayad S", "Alfayad-s", "alfayad"],
-    jobTitle: "Full-Stack Developer & Mobile App Developer",
+    jobTitle: "Senior Full-Stack Developer",
     worksFor: {
       "@type": "Organization",
       name: "Codeteak Technologies",
@@ -192,8 +153,7 @@ export default function RootLayout({ children }) {
       contentUrl: "https://alfayad.clawdage.com/profile.png",
       caption: "Alfayad Shameer",
     },
-    description:
-      "Alfayad Shameer (also known as Fayad and Alfayad S) is a full-stack and mobile app developer currently working in Bengaluru at Codeteak Technologies. From Alappuzha, Kerala. He builds web apps, React Native mobile apps, UI/UX, APIs, and AI-integrated products, including budget-friendly freelance development.",
+    description: profileDescription,
     homeLocation: {
       "@type": "Place",
       name: "Alappuzha, Kerala, India",
@@ -232,7 +192,7 @@ export default function RootLayout({ children }) {
       "Flutter",
       "Node.js",
       "Next.js",
-      "Nest.js",
+      "NestJS",
       "MongoDB",
       "PostgreSQL",
       "Supabase",
@@ -246,8 +206,15 @@ export default function RootLayout({ children }) {
       "Tailwind CSS",
       "API Development",
       "Freelance Web Development",
-      "Budget Web Development",
-      "Affordable App Development",
+      "REST APIs",
+      "WebSockets",
+      "Role-Based Access Control",
+      "Multi-Tenant SaaS Architecture",
+      "Database Design",
+      "AWS",
+      "Docker",
+      "CI/CD",
+      "Yaadro",
       "HybridPro",
       "ZyVault",
     ],
@@ -267,7 +234,7 @@ export default function RootLayout({ children }) {
         itemOffered: {
           "@type": "Service",
           name: "Mobile app development",
-          description: "Cross-platform mobile apps with React Native.",
+          description: "Cross-platform mobile apps with Flutter and React Native.",
         },
         areaServed: ["Bengaluru", "Bangalore", "Kerala", "India", "Remote"],
       },
@@ -284,8 +251,8 @@ export default function RootLayout({ children }) {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "Budget-friendly product development",
-          description: "Affordable web and mobile product builds for startups and small businesses.",
+          name: "SaaS development",
+          description: "Multi-tenant applications with role-based access and modular backend services.",
         },
         areaServed: ["Bengaluru", "Bangalore", "Kerala", "India", "Remote"],
       },
@@ -306,7 +273,7 @@ export default function RootLayout({ children }) {
       "https://x.com/alfayad_shameer",
       "https://instagram.com/f.aydh",
       "https://www.facebook.com/share/1K6LYL2B4w/",
-      "https://hirefayad.vercel.app",
+      "https://www.npmjs.com/~alfayad",
     ],
   };
 
@@ -318,7 +285,7 @@ export default function RootLayout({ children }) {
     alternateName: ["Fayad developer Bengaluru", "Alfayad S freelance developer"],
     url: "https://alfayad.clawdage.com",
     description:
-      "Professional web development, mobile app development, UI/UX, API, and AI integration services from Alfayad Shameer (Fayad) in Bengaluru — including budget-friendly product builds.",
+      "Web, mobile and SaaS development from Alfayad Shameer in Bengaluru, including backend architecture, REST APIs and AI integration.",
     provider: { "@id": "https://alfayad.clawdage.com/#person" },
     areaServed: [
       { "@type": "City", name: "Bengaluru" },

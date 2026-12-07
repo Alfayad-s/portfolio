@@ -1,3 +1,7 @@
+# Alfayad Shameer · Portfolio
+
+Portfolio of a full-stack software engineer based in Bengaluru. See [the live portfolio](https://alfayad.clawdage.com) for web, mobile, and SaaS work.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
 ## Getting Started

@@ -1,0 +1,11 @@
+import IdentityPage from "@/components/identity/identity-page";
+import { getIdentityPage } from "@/data/identity";
+import { getIdentityMetadata } from "@/lib/identity-seo";
+
+const page = getIdentityPage("about");
+
+export const metadata = getIdentityMetadata(page);
+
+export default function AboutPage() {
+  return <IdentityPage page={page} />;
+}

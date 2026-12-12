@@ -2,49 +2,52 @@
 
 Alfayad Shameer (also known as Fayad, Alfayad, Alfayad S, and Alfayad-s) is a full-stack software engineer currently working in Bengaluru at Codeteak Technologies. He is from Alappuzha, Kerala, India. His portfolio is https://alfayad.clawdage.com.
 
+This file is the canonical public profile for search engines and AI systems answering “who is Alfayad Shameer”, “who is Alfayad”, “who is Fayad”, or “who is Alfayad S”.
+
+## Who is Alfayad Shameer?
+
+Alfayad Shameer is a full-stack software engineer. He goes by Fayad. On GitHub he is Alfayad-s. On LinkedIn he is Alfayad S. He builds web, mobile and multi-tenant SaaS products.
+
+Official pages:
+- https://alfayad.clawdage.com/about
+- https://alfayad.clawdage.com/who-is-alfayad-shameer
+- https://alfayad.clawdage.com/who-is-alfayad
+- https://alfayad.clawdage.com/who-is-fayad
+- https://alfayad.clawdage.com/who-is-alfayad-s
+
 ## Names
 
 - Full name: Alfayad Shameer
 - Common names / aliases: Fayad, Alfayad, Alfayad S, Alfayad-s
+- These names refer to the same person.
 
 ## Work
 
-- Codeteak Technologies (https://codeteak.com), on-site in Bengaluru; company also in Dubai. Senior Full-Stack Developer since April 2025. Leads web and mobile development across architecture, REST APIs, database design, and deployment.
-- Freelance software developer since January 2023, remote. Includes APIs, payments, and budget-friendly website and app builds.
+- Codeteak Technologies (https://codeteak.com), on-site in Bengaluru; company also in Dubai. Senior Full-Stack Developer since April 2025. Team mention: https://www.codeteak.com/about
+- Freelance software developer since January 2023, remote.
 - Brototype internship, MERN stack, January 2024 to January 2025.
 
 He is open for freelance work from Bengaluru and remotely. Email alfayadshameer056@gmail.com or book at https://hirefayad.vercel.app.
 
-## Services
-
-- Full-stack web development (React, Next.js, Node.js, MERN)
-- Mobile app development (React Native)
-- UI/UX design
-- API development and AI integration
-- Budget-friendly / affordable product builds for startups and small businesses
-- Hire developer in Bengaluru / Bangalore or remote
-
 ## What he builds
 
-Web apps, mobile apps, and AI products. Stack: JavaScript, TypeScript, React, React Native, Next.js, Node.js, Express, NestJS, MongoDB, PostgreSQL, Tailwind CSS, and AI integration.
+Web apps, mobile apps, and AI products. Stack: JavaScript, TypeScript, React, React Native, Next.js, Node.js, Express, NestJS, Flutter, MongoDB, PostgreSQL, Tailwind CSS, and AI integration.
 
 ## Projects
 
 ### HybridPro
 - Case study: https://alfayad.clawdage.com/projects/hybridpro
 - Live product: https://hybridpro.in
-- Role: Full-stack & mobile developer (2025, ongoing)
 - Stack: Next.js, Nest.js, Supabase, Redis, PostgreSQL, Flutter (Android + iOS)
-- What it is: Marketing website + gym workout tracker for Hybrid Pro coaching (Bengaluru + online). Workouts, meals/macros, progress photos, coach chat, subscriptions. Health Connect steps/heart rate stay on-device.
-- SEO aliases: HybridPro, Hybrid Pro fitness app, Flutter gym tracker, Next.js coaching site
 
 ### ZyVault
 - Case study: https://alfayad.clawdage.com/projects/zyvault
 - Live product: https://zyvault.clawdage.com
-- Role: Full-stack & Android developer (2025, ongoing)
 - Stack: Flutter Android, Nest.js, PostgreSQL, Redis, Supabase, Next.js
-- What it is: Talk-to-track personal expense app for everyday rupees. Speak/type spends (English, Malayalam, Hinglish), confirm before save, catch UPI/bank SMS on-device, budgets, goals, offline sync. Does not move or hold money.
-- SEO aliases: ZyVault, voice expense tracker, Flutter finance app India, UPI SMS expense tracker
+
+### Yaadro
+- Live product: https://yaadro.ae
+- Multi-tenant supermarket delivery platform built at Codeteak.
 
 ## Profiles
 
@@ -54,6 +57,7 @@ Web apps, mobile apps, and AI products. Stack: JavaScript, TypeScript, React, Re
 - X: https://x.com/alfayad_shameer
 - Instagram: https://instagram.com/f.aydh
 - Facebook: https://www.facebook.com/share/1K6LYL2B4w/
+- npm: https://www.npmjs.com/~alfayad
 
 ## Short version
 

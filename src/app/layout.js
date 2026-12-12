@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 
 const profileTitle = "Alfayad Shameer | Full-Stack Software Engineer in Bengaluru";
 const profileDescription =
-  "Alfayad Shameer builds web, mobile and multi-tenant SaaS products with TypeScript, Next.js, NestJS, Flutter and PostgreSQL. See HybridPro, ZyVault and Yaadro.";
+  "Alfayad Shameer is a full-stack software engineer from Alappuzha, Kerala, working in Bengaluru. He builds web, mobile and multi-tenant SaaS products.";
 
 export const viewport = {
   width: "device-width",
@@ -34,6 +34,17 @@ export const metadata = {
     template: "%s | Alfayad Shameer"
   },
   description: profileDescription,
+  keywords: [
+    "Alfayad Shameer",
+    "who is Alfayad Shameer",
+    "who is Alfayad",
+    "who is Fayad",
+    "who is Alfayad S",
+    "Fayad developer",
+    "Alfayad S",
+    "Alfayad-s",
+    "full-stack developer Bengaluru",
+  ],
   authors: [{ name: "Alfayad Shameer", url: "https://alfayad.clawdage.com" }],
   creator: "Alfayad Shameer",
   publisher: "Alfayad Shameer",
@@ -69,7 +80,7 @@ export const metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Alfayad Shameer (Fayad), full-stack and mobile app developer in Bengaluru",
+        alt: "Alfayad Shameer, full-stack and mobile app developer in Bengaluru",
         type: "image/png",
       },
       {
@@ -103,6 +114,9 @@ export const metadata = {
   },
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION,
+    ...(process.env.BING_SITE_VERIFICATION
+      ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } }
+      : {}),
   },
   category: "technology",
 };
@@ -274,6 +288,8 @@ export default function RootLayout({ children }) {
       "https://instagram.com/f.aydh",
       "https://www.facebook.com/share/1K6LYL2B4w/",
       "https://www.npmjs.com/~alfayad",
+      "https://www.codeteak.com/about",
+      "https://alfayad.clawdage.com/about",
     ],
   };
 

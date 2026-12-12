@@ -102,6 +102,15 @@ export default async function Landing() {
                   ))}
                 </nav>
               </div>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-neutral-600 xl:text-base">
+                Full-stack software engineer from Alappuzha, Kerala, working in Bengaluru.{" "}
+                <a
+                  href="/about"
+                  className="font-medium text-neutral-950 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-950"
+                >
+                  Who is Alfayad Shameer?
+                </a>
+              </p>
               <HeroLine />
 
               <div className="mt-4 flex flex-wrap items-center gap-3 sm:gap-4 xl:mt-6">

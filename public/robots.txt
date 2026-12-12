@@ -2,8 +2,48 @@ User-Agent: *
 Allow: /
 Disallow: /private/
 Disallow: /admin/
+Disallow: /api/
+
+User-Agent: Googlebot
+Allow: /
+
+User-Agent: Bingbot
+Allow: /
+
+User-Agent: BraveBot
+Allow: /
+
+User-Agent: GPTBot
+Allow: /
+
+User-Agent: ChatGPT-User
+Allow: /
+
+User-Agent: OAI-SearchBot
+Allow: /
+
+User-Agent: ClaudeBot
+Allow: /
+
+User-Agent: anthropic-ai
+Allow: /
+
+User-Agent: PerplexityBot
+Allow: /
+
+User-Agent: Google-Extended
+Allow: /
+
+User-Agent: Applebot-Extended
+Allow: /
+
+User-Agent: Bytespider
+Allow: /
 
 Sitemap: https://alfayad.clawdage.com/sitemap.xml
 
+# AI / LLM profile files
 # https://alfayad.clawdage.com/llms.txt
 # https://alfayad.clawdage.com/llms-full.txt
+# https://alfayad.clawdage.com/ai.txt
+# https://alfayad.clawdage.com/about

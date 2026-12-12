@@ -2,7 +2,8 @@ export default function manifest() {
   return {
     name: "Alfayad Shameer",
     short_name: "Alfayad",
-    description: "Full-stack developer working in Bengaluru at Codeteak Technologies, from Alappuzha, Kerala.",
+    description:
+      "Alfayad Shameer, full-stack developer working in Bengaluru at Codeteak Technologies, from Alappuzha, Kerala.",
     start_url: "/",
     display: "standalone",
     background_color: "#e6e6e6",

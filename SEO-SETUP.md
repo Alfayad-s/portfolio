@@ -55,7 +55,28 @@ After verification:
 
 ### 4. Measure branded search
 
-Use URL Inspection for the homepage and both case studies. Review their indexing status and Google-selected canonical. In Performance, filter to India and check `Alfayad Shameer`, `Alfayad Shameer developer`, and `Alfayad S` over the past 28 and 90 days.
+Use URL Inspection for the homepage, `/about`, and the who-is pages. Review indexing status and Google-selected canonical. In Performance, filter to India and check:
+
+- `Alfayad Shameer`
+- `who is Alfayad Shameer`
+- `who is Alfayad`
+- `who is Fayad`
+- `who is Alfayad S`
+- `Alfayad S`
+
+Also submit the same sitemap in [Bing Webmaster Tools](https://www.bing.com/webmasters). Brave Search, DuckDuckGo and many AI answers depend on Bing plus their own crawlers.
+
+Set `BING_SITE_VERIFICATION` in Vercel if Bing gives you an `msvalidate.01` code.
+
+ChatGPT, Claude and similar tools only “know” a person after public pages are crawled and cited. After deploy, request indexing for:
+
+- https://alfayad.clawdage.com/about
+- https://alfayad.clawdage.com/who-is-alfayad-shameer
+- https://alfayad.clawdage.com/who-is-alfayad
+- https://alfayad.clawdage.com/who-is-fayad
+- https://alfayad.clawdage.com/who-is-alfayad-s
+
+Keep the full name **Alfayad Shameer** consistent on LinkedIn, GitHub, Codeteak and this site. LinkedIn currently shows “Alfayad S”; adding the full name in the headline or About section helps entity matching.
 
 ### 5. Restore the legacy Vercel redirect
 
@@ -67,7 +88,7 @@ The host-based redirect in `vercel.json` requires `alfayad.vercel.app` to resolv
 
 Your sitemap is automatically generated at `/sitemap.xml`. It includes:
 
-- The portfolio homepage and each published project case study.
+- The portfolio homepage, `/about`, the who-is identity pages, experiments, and each published project case study.
 - Modification dates may be added when they reflect significant content updates.
 
 **View your sitemap:** Visit `/sitemap.xml` on your website

@@ -1,0 +1,12 @@
+/* TEAM */
+Developer: Alfayad Shameer
+Also known as: Fayad, Alfayad, Alfayad S
+Site: https://alfayad.clawdage.com
+Identity: https://alfayad.clawdage.com/about
+From: Alappuzha, Kerala, India
+Location: Bengaluru, Karnataka, India
+Contact: alfayadshameer056@gmail.com
+
+/* SITE */
+Language: English
+Doctype: HTML5

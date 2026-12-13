@@ -66,7 +66,9 @@ Use URL Inspection for the homepage, `/about`, and the who-is pages. Review inde
 
 Also submit the same sitemap in [Bing Webmaster Tools](https://www.bing.com/webmasters). Brave Search, DuckDuckGo and many AI answers depend on Bing plus their own crawlers.
 
-Set `BING_SITE_VERIFICATION` in Vercel if Bing gives you an `msvalidate.01` code.
+Bing XML verification file: `public/BingSiteAuth.xml`, served at `https://alfayad.clawdage.com/BingSiteAuth.xml`. After deploy, open that URL and confirm the XML is public, then click Verify in Bing Webmaster Tools.
+
+Set `BING_SITE_VERIFICATION` in Vercel if Bing also gives you an `msvalidate.01` code.
 
 ChatGPT, Claude and similar tools only “know” a person after public pages are crawled and cited. After deploy, request indexing for:
 

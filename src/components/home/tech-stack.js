@@ -212,7 +212,7 @@ export default function TechStack() {
                 {file ? (
                   <Image
                     src={`/languages/${file}.png`}
-                    alt=""
+                    alt={`${name} logo`}
                     width={160}
                     height={160}
                     draggable={false}

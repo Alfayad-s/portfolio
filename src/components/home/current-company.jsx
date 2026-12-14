@@ -12,7 +12,7 @@ const earlier = [
     when: "Jan 2024 – Jan 2025",
     description:
       "Offline internship building and managing full-stack apps with the MERN stack, alongside a team.",
-    image: "/brototype-logo.png",
+    image: "/logos/brototype.png",
   },
   {
     name: "Freelance",
@@ -20,7 +20,7 @@ const earlier = [
     when: "Jan 2023 – Present",
     description:
       "Remote product work from the interface through the backend, including APIs and payments.",
-    image: "/freelance-logo.png",
+    image: "/logos/freelance.png",
   },
 ];
 
@@ -78,8 +78,8 @@ export default function CurrentCompany() {
           className="mt-2.5 flex items-center gap-3 rounded-2xl"
         >
           <Image
-            src="/codeteak-logo.png"
-            alt=""
+            src="/logos/codeteak.png"
+            alt="Codeteak logo"
             width={44}
             height={44}
             className="size-11 object-contain xl:size-14"
@@ -123,7 +123,7 @@ export default function CurrentCompany() {
             <li key={item.name} className="flex gap-2.5">
               <Image
                 src={item.image}
-                alt=""
+                alt={`${item.name} logo`}
                 width={44}
                 height={44}
                 className="size-11 shrink-0 rounded-lg object-contain xl:size-12"

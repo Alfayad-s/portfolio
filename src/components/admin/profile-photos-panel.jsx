@@ -119,12 +119,12 @@ export default function ProfilePhotosPanel({ authed, photos }) {
 
       {items.length ? (
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {items.map((photo) => (
+          {items.map((photo, index) => (
             <li key={photo.id} className="grid justify-items-center gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={photo.url}
-                alt=""
+                alt={`Alfayad Shameer profile photo ${index + 1}`}
                 className="aspect-square w-full rounded-full object-cover object-[center_30%] ring-1 ring-black/10"
               />
               <button

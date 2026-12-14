@@ -21,7 +21,7 @@ function Portrait({ item, dark }) {
     return (
       <Image
         src={item.image}
-        alt=""
+        alt={`Portrait of ${item.name}`}
         width={96}
         height={96}
         className="size-16 shrink-0 rounded-xl object-cover xl:size-20 xl:rounded-2xl 2xl:size-24"

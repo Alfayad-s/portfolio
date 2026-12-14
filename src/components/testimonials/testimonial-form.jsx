@@ -86,7 +86,7 @@ export default function TestimonialForm({ token }) {
             {preview ? (
               // Local preview of the file the customer just picked.
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={preview} alt="" className="size-16 shrink-0 rounded-full object-cover" />
+              <img src={preview} alt="Selected photo preview" className="size-16 shrink-0 rounded-full object-cover" />
             ) : (
               <span className="grid size-16 shrink-0 place-items-center rounded-full bg-neutral-100 text-xs text-neutral-400">
                 Photo

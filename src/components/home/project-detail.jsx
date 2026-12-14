@@ -212,7 +212,7 @@ export default function ProjectDetail({ project }) {
                   >
                     <Image
                       src={src}
-                      alt=""
+                      alt={`${project.title} thumbnail ${index + 1}`}
                       fill
                       className="object-contain p-1"
                       sizes="44px"

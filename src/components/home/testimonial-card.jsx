@@ -38,7 +38,7 @@ function Portrait({ item }) {
       <MaskLine className="bottom-0" orientation="horizontal" />
       <div className="relative size-full [mask-image:radial-gradient(circle,black_60%,transparent)]">
         {item.image ? (
-          <Image src={item.image} alt="" fill sizes="112px" className="object-cover" />
+          <Image src={item.image} alt={`Portrait of ${item.name}`} fill sizes="112px" className="object-cover" />
         ) : (
           <span className="grid size-full place-items-center bg-neutral-300/70 text-lg font-semibold text-neutral-800">
             {initials || item.name.slice(0, 1)}

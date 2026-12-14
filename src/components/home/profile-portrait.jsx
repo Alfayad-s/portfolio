@@ -31,7 +31,8 @@ export default function ProfilePortrait({ photos }) {
         <Image
           key={src}
           src={src}
-          alt={photoIndex === index ? "Alfayad Shameer" : ""}
+          alt="Alfayad Shameer"
+          aria-hidden={photoIndex !== index}
           fill
           priority={photoIndex === 0}
           sizes="(min-width: 1536px) 246px, (min-width: 1280px) 222px, (min-width: 1024px) 194px, 122px"

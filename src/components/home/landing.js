@@ -10,7 +10,6 @@ import SpotlightRow from "@/components/home/spotlight-row";
 import TestimonialCard from "@/components/home/testimonial-card";
 import HireMe from "@/components/home/hire-overlay";
 import TechStack from "@/components/home/tech-stack";
-import ThemeToggle from "@/components/home/theme-toggle";
 import { ArrowRight, Download } from "lucide-react";
 import { TbBrandFacebook, TbBrandGithub, TbBrandInstagram, TbBrandLinkedin, TbBrandX } from "react-icons/tb";
 
@@ -56,8 +55,8 @@ function IdentityHeading() {
 
 function DockShape() {
   const cut = 28;
-  const top = 28;
-  const bodyW = 64;
+  const top = 22;
+  const bodyW = 176;
   const bodyH = top + cut;
   const width = bodyW + cut * 2;
   const side = bodyH - cut;
@@ -180,10 +179,12 @@ export default async function Landing() {
       <FeaturedProjects />
 
       <div className="fixed bottom-0 left-1/2 z-50 -translate-x-1/2">
-        <div className="relative h-14 w-[120px]">
+        <div className="relative h-[50px] w-[232px]">
           <DockShape />
           <div className="absolute inset-0 flex items-center justify-center">
-            <ThemeToggle />
+            <HireMe className="inline-flex items-center justify-center rounded-full bg-[#ff7a18] px-5 py-2 text-sm font-semibold text-white">
+              Contact Me
+            </HireMe>
           </div>
         </div>
       </div>

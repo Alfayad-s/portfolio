@@ -11,11 +11,11 @@ function MaskLine({ className, orientation }) {
     <div
       aria-hidden
       className={cn(
-        "pointer-events-none absolute bg-neutral-950/25",
+        "pointer-events-none absolute bg-neutral-950/20",
         orientation === "vertical" &&
-          "top-1/2 h-[170%] w-px -translate-y-1/2 [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)]",
+          "-inset-y-1/2 w-px [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)]",
         orientation === "horizontal" &&
-          "left-0 h-px w-full [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]",
+          "-inset-x-1/2 h-px [mask-image:linear-gradient(to_right,transparent,black_20%,black_80%,transparent)]",
         className,
       )}
     />
@@ -31,12 +31,12 @@ function Portrait({ item }) {
     .toUpperCase();
 
   return (
-    <div className="relative size-16 shrink-0 overflow-hidden xl:size-20">
+    <div className="relative size-16 shrink-0 xl:size-20">
       <MaskLine className="left-0" orientation="vertical" />
       <MaskLine className="right-0" orientation="vertical" />
       <MaskLine className="top-0" orientation="horizontal" />
       <MaskLine className="bottom-0" orientation="horizontal" />
-      <div className="relative size-full [mask-image:radial-gradient(circle,black_58%,transparent_78%)]">
+      <div className="relative size-full [mask-image:radial-gradient(circle,black_60%,transparent)]">
         {item.image ? (
           <Image src={item.image} alt="" fill sizes="112px" className="object-cover" />
         ) : (
@@ -86,7 +86,7 @@ export default function TestimonialCard({ testimonials }) {
   return (
     <>
       <figure
-        className="w-full min-w-0 overflow-hidden border-t border-neutral-200/80 pt-4 text-left"
+        className="w-full min-w-0 border-t border-neutral-200/80 pt-4 text-left"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}

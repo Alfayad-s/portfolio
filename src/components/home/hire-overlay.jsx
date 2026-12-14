@@ -2,8 +2,11 @@
 
 import { identity } from "@/data/identity";
 import { ArrowRight, CornerDownRight, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
+
+const EASE = [0.22, 1, 0.36, 1];
 
 const STEPS = [
   {
@@ -28,13 +31,40 @@ const STEPS = [
 ];
 
 const fieldClass =
-  "w-full border-0 border-b border-neutral-400 bg-transparent py-4 text-2xl font-medium tracking-tight text-neutral-950 outline-none placeholder:text-neutral-400 focus:border-neutral-950";
+  "w-full border-0 border-b border-neutral-400 bg-transparent py-4 text-3xl font-bold tracking-[-0.03em] text-neutral-950 outline-none placeholder:font-semibold placeholder:text-neutral-400 focus:border-neutral-950 sm:text-4xl";
 
-export default function HireMe() {
+function RollingStep({ value, total }) {
+  const reduce = useReducedMotion();
+
+  return (
+    <p className="flex items-end text-7xl leading-none font-extrabold tracking-[-0.07em] sm:text-8xl lg:text-9xl" aria-hidden>
+      <span className="relative block h-[1em] overflow-hidden">
+        <span
+          className="block motion-reduce:transition-none"
+          style={{
+            transform: reduce ? undefined : `translateY(-${value}em)`,
+            transition: reduce ? undefined : "transform 700ms cubic-bezier(0.22, 1, 0.36, 1)",
+          }}
+        >
+          {Array.from({ length: total }, (_, index) => (
+            <span key={index} className="block h-[1em] leading-none">
+              {index + 1}
+            </span>
+          ))}
+        </span>
+      </span>
+      <span className="text-neutral-400">/{total}</span>
+    </p>
+  );
+}
+
+export default function HireMe({ className, children }) {
   const titleId = useId();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [step, setStep] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const reduce = useReducedMotion();
   const [picks, setPicks] = useState([0, 0, 0]);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -68,7 +98,11 @@ export default function HireMe() {
 
   function close() {
     setOpen(false);
-    reset();
+  }
+
+  function goTo(nextStep) {
+    setDirection(nextStep > step ? 1 : -1);
+    setStep(nextStep);
   }
 
   function choose(index) {
@@ -81,7 +115,7 @@ export default function HireMe() {
   function next() {
     if (!canContinue) return;
     if (step < STEPS.length - 1) {
-      setStep((current) => current + 1);
+      goTo(step + 1);
       return;
     }
 
@@ -103,13 +137,27 @@ export default function HireMe() {
 
   const current = STEPS[step];
 
+  const slide = reduce
+    ? { duration: 0.2 }
+    : { duration: 0.55, ease: EASE };
+
   const overlay = (
-    <div className="fixed inset-0 z-[80]">
+    <motion.div
+      className="fixed inset-0 z-[80]"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: reduce ? 0.15 : 0.35 }}
+    >
       <button type="button" aria-label="Close" className="absolute inset-0 bg-neutral-950/10" onClick={close} />
-      <div
+      <motion.div
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
+        initial={reduce ? { opacity: 0 } : { opacity: 0, y: 36, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={reduce ? { opacity: 0 } : { opacity: 0, y: 20, scale: 0.98 }}
+        transition={slide}
         className="absolute inset-x-3 top-3 bottom-5 flex flex-col overflow-hidden rounded-[2.75rem] bg-[#e6e6e6] text-neutral-950 shadow-[0_28px_70px_-28px_rgba(0,0,0,0.45)] sm:inset-x-5 sm:top-4 sm:bottom-6 sm:rounded-[3.5rem]"
       >
       <button
@@ -121,14 +169,24 @@ export default function HireMe() {
         <X className="size-5" />
       </button>
 
-      <div className="grid min-h-0 flex-1 content-center gap-10 overflow-y-auto px-6 pt-20 pb-8 sm:px-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:px-16 lg:pt-16">
+      <div className="min-h-0 flex-1 overflow-y-auto px-6 pt-20 pb-8 sm:px-10 lg:px-16 lg:pt-16">
+        <AnimatePresence mode="wait" custom={direction} initial={false}>
+          <motion.div
+            key={sent ? "sent" : step}
+            custom={direction}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: direction > 0 ? 28 : -28 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: direction > 0 ? -28 : 28 }}
+            transition={slide}
+            className="grid content-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16"
+          >
         <div>
-          <p className="text-xs font-medium tracking-[0.2em] text-neutral-500 uppercase">{current.kicker}</p>
-          <h2 id={titleId} className="mt-4 max-w-md text-[2.4rem] leading-[1.02] font-semibold tracking-[-0.04em] sm:text-5xl lg:text-[3.4rem]">
+          <p className="text-sm font-bold tracking-[0.18em] text-neutral-500 uppercase">{current.kicker}</p>
+          <h2 id={titleId} className="mt-4 max-w-xl text-4xl leading-[0.98] font-extrabold tracking-[-0.045em] sm:text-5xl lg:text-6xl xl:text-7xl">
             {sent ? "Your note is ready to send." : current.title}
           </h2>
           {sent ? (
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-neutral-600">
+            <p className="mt-4 max-w-sm text-base leading-relaxed font-medium text-neutral-600">
               Your email app should open with this request addressed to {identity.email}.
             </p>
           ) : null}
@@ -144,12 +202,12 @@ export default function HireMe() {
                     type="button"
                     onClick={() => choose(index)}
                     aria-pressed={selected}
-                    className="flex w-full min-w-0 items-center gap-4 py-5 text-left text-2xl font-medium tracking-tight sm:py-6 sm:text-[1.7rem]"
+                    className="flex w-full min-w-0 items-center gap-4 py-5 text-left text-3xl font-bold tracking-[-0.03em] transition-colors duration-300 sm:py-6 sm:text-4xl"
                   >
                     {selected ? (
-                      <CornerDownRight className="size-6 shrink-0 sm:size-7" strokeWidth={1.75} />
+                      <CornerDownRight className="size-7 shrink-0 sm:size-8" strokeWidth={2.25} />
                     ) : (
-                      <span className="size-6 shrink-0 rounded-full border border-neutral-500 sm:size-7" />
+                      <span className="size-7 shrink-0 rounded-full border-2 border-neutral-500 sm:size-8" />
                     )}
                     {option}
                   </button>
@@ -179,13 +237,12 @@ export default function HireMe() {
             </label>
           </form>
         )}
+          </motion.div>
+        </AnimatePresence>
       </div>
 
-      <div className="flex items-end justify-between gap-4 px-6 pb-7 sm:px-10 lg:px-16 lg:pb-10">
-        <p className="text-6xl leading-none font-medium tracking-[-0.06em] sm:text-8xl" aria-hidden>
-          {sent ? STEPS.length : step + 1}
-          <span className="text-neutral-400">/{STEPS.length}</span>
-        </p>
+      <div className="relative z-10 flex items-end justify-between gap-4 bg-[#e6e6e6] px-6 pt-2 pb-7 sm:px-10 lg:px-16 lg:pb-10">
+        <RollingStep value={sent ? STEPS.length - 1 : step} total={STEPS.length} />
         {sent ? (
           <button type="button" onClick={close} className="inline-flex items-center gap-2 rounded-full bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white">
             Close
@@ -193,7 +250,7 @@ export default function HireMe() {
         ) : (
           <div className="flex items-center gap-3">
             {step > 0 ? (
-              <button type="button" onClick={() => setStep((currentStep) => currentStep - 1)} className="px-3 py-2.5 text-sm font-medium text-neutral-600">
+              <button type="button" onClick={() => goTo(step - 1)} className="px-3 py-2.5 text-sm font-semibold text-neutral-600">
                 Back
               </button>
             ) : null}
@@ -209,8 +266,8 @@ export default function HireMe() {
           </div>
         )}
       </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 
   return (
@@ -221,11 +278,19 @@ export default function HireMe() {
           reset();
           setOpen(true);
         }}
-        className="font-medium text-neutral-950 underline decoration-neutral-300 underline-offset-4 transition hover:decoration-neutral-950"
+        className={
+          className ||
+          "font-medium text-neutral-950 underline decoration-neutral-300 underline-offset-4 transition hover:decoration-neutral-950"
+        }
       >
-        Hire me
+        {children || "Hire me"}
       </button>
-      {open && mounted ? createPortal(overlay, document.body) : null}
+      {mounted
+        ? createPortal(
+            <AnimatePresence onExitComplete={reset}>{open ? overlay : null}</AnimatePresence>,
+            document.body,
+          )
+        : null}
     </>
   );
 }

@@ -12,7 +12,7 @@ function formatTotal(total) {
   return String(total);
 }
 
-export default function GithubActivity() {
+export default function GithubActivity({ className }) {
   const [activity, setActivity] = useState(null);
 
   useEffect(() => {
@@ -36,7 +36,7 @@ export default function GithubActivity() {
       href="https://github.com/Alfayad-s"
       target="_blank"
       rel="noreferrer"
-      className="spotlight-card flex min-h-[168px] flex-col justify-between gap-3 overflow-hidden rounded-[24px] bg-white p-3.5 ring-1 ring-black/5 lg:h-full xl:min-h-[180px] xl:rounded-[28px] xl:p-4 2xl:gap-4 2xl:rounded-[32px] 2xl:p-5"
+      className={`spotlight-card flex flex-col justify-between gap-3 overflow-hidden rounded-[24px] bg-white p-3.5 ring-1 ring-black/5 xl:rounded-[28px] xl:p-4 2xl:gap-4 2xl:rounded-[32px] 2xl:p-5 ${className || "min-h-[168px] lg:h-full xl:min-h-[180px]"}`}
     >
       <div className="flex items-center justify-between gap-2">
         <span className="flex min-w-0 items-center gap-2 2xl:gap-2.5">
@@ -51,7 +51,7 @@ export default function GithubActivity() {
               activity?.activeThisWeek ? "bg-emerald-500" : "bg-neutral-300"
             }`}
           />
-          <span className="hidden min-[1100px]:inline xl:hidden 2xl:inline">
+          <span className="activity-label hidden min-[1100px]:inline xl:hidden 2xl:inline">
             {activity?.activeThisWeek ? "Active" : "Quiet"}
           </span>
         </span>

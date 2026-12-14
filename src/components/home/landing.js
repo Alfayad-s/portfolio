@@ -1,11 +1,16 @@
+import { listProfilePhotos } from "@/lib/profile-photos";
 import { listTestimonials } from "@/lib/testimonials";
 import CurrentCompany from "@/components/home/current-company";
 import FeaturedProjects from "@/components/home/featured-projects";
+import GithubActivity from "@/components/home/github-activity";
 import HeroLine from "@/components/home/hero-line";
+import MonkeytypeStatus from "@/components/home/monkeytype-status";
+import ProfilePortrait from "@/components/home/profile-portrait";
 import SpotlightRow from "@/components/home/spotlight-row";
+import TestimonialCard from "@/components/home/testimonial-card";
+import HireMe from "@/components/home/hire-overlay";
 import TechStack from "@/components/home/tech-stack";
 import ThemeToggle from "@/components/home/theme-toggle";
-import Image from "next/image";
 import { ArrowRight, Download } from "lucide-react";
 import { TbBrandFacebook, TbBrandGithub, TbBrandInstagram, TbBrandLinkedin, TbBrandX } from "react-icons/tb";
 
@@ -16,6 +21,38 @@ const socials = [
   { name: "LinkedIn", href: "https://www.linkedin.com/in/alfayad", Icon: TbBrandLinkedin },
   { name: "GitHub", href: "https://github.com/Alfayad-s", Icon: TbBrandGithub },
 ];
+
+function IdentityHeading() {
+  return (
+    <>
+      <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-neutral-800 xl:text-base">
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 tracking-[0.04em]">
+          <span className="size-2 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.16)]" />
+          Full-stack software engineer
+        </span>
+      </p>
+      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 xl:gap-x-4">
+        <h1 className="home-hero-title text-4xl leading-[0.95] font-extrabold tracking-[-0.045em] text-neutral-950 sm:text-5xl lg:text-[3.15rem] xl:text-[4rem] 2xl:text-[4.6rem]">
+          Alfayad Shameer
+        </h1>
+        <nav aria-label="Social media" className="flex items-center gap-1 xl:gap-1.5">
+          {socials.map(({ name, href, Icon }) => (
+            <a
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={name}
+              className="inline-flex size-8 items-center justify-center rounded-full text-neutral-800 transition hover:bg-white hover:text-neutral-950 xl:size-10"
+            >
+              <Icon className="size-4 xl:size-5" aria-hidden />
+            </a>
+          ))}
+        </nav>
+      </div>
+    </>
+  );
+}
 
 function DockShape() {
   const cut = 28;
@@ -50,7 +87,7 @@ function DockShape() {
 }
 
 export default async function Landing() {
-  const testimonials = await listTestimonials();
+  const [testimonials, portraits] = await Promise.all([listTestimonials(), listProfilePhotos()]);
 
   return (
     <div className="home-layout relative flex min-h-screen w-full flex-col gap-8 px-6 pt-16 pb-24 sm:px-10 lg:grid lg:gap-5 lg:px-12 lg:pt-14 lg:pb-24 xl:gap-6 xl:px-16 2xl:px-20 2xl:gap-8">
@@ -60,56 +97,29 @@ export default async function Landing() {
         <div className="absolute right-[-4%] bottom-10 h-72 w-[55%] rounded-[100%] bg-white/70 blur-2xl" />
       </div>
 
-      <section className="home-hero relative grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-x-10 xl:grid-cols-[minmax(0,1fr)_480px] xl:gap-x-14 2xl:grid-cols-[minmax(0,1fr)_560px] 2xl:gap-x-16">
+      <section className="home-hero relative grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,340px)] lg:gap-x-8 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,420px)] xl:gap-x-12 2xl:grid-cols-[minmax(0,1fr)_minmax(20rem,480px)] 2xl:gap-x-14">
         <div className="home-hero-intro flex min-h-0 w-full min-w-0 flex-col lg:col-start-1 lg:row-start-1">
-          <div className="home-hero-identity flex flex-col gap-5 lg:flex-row lg:items-start lg:gap-10 xl:gap-12">
-            <div className="relative shrink-0">
-              <Image
-                src="/profile.png"
-                alt="Alfayad Shameer"
-                width={1024}
-                height={1536}
-                priority
-                sizes="(min-width: 1536px) 208px, (min-width: 1280px) 176px, (min-width: 1024px) 144px, 112px"
-                className="home-hero-avatar size-28 rounded-full object-cover object-[center_30%] shadow-[0_24px_40px_-24px_rgba(0,0,0,0.55)] ring-[5px] ring-white lg:size-36 xl:size-44 2xl:size-52"
-              />
-              <span className="absolute top-3 right-1 size-3.5 rounded-full bg-neutral-300 ring-[5px] ring-[#e6e6e6] lg:top-4 xl:size-4" />
+          <div className="home-hero-identity flex flex-col items-start gap-4 lg:flex-row lg:gap-8 xl:gap-10 2xl:gap-12">
+            <div className="profile-rail grid w-full grid-cols-[7.25rem_minmax(0,1fr)] items-start gap-x-4 gap-y-3 sm:grid-cols-[8.25rem_minmax(0,1fr)] lg:flex lg:w-[12.75rem] lg:shrink-0 lg:flex-col lg:gap-3 xl:w-[14.5rem] 2xl:w-[16rem]">
+              <div className="relative mx-auto aspect-square w-[calc(100%-10px)]">
+                <ProfilePortrait photos={portraits.photos.map((photo) => photo.url)} />
+                <span className="absolute top-[14%] right-[12%] size-3 rounded-full bg-neutral-300 ring-4 ring-[#e6e6e6] xl:size-3.5 xl:ring-[5px]" />
+              </div>
+              <div className="min-w-0 lg:hidden">
+                <IdentityHeading />
+              </div>
+              <div className="col-span-2 hidden w-full flex-col gap-3 lg:contents">
+                <GithubActivity className="h-auto min-h-0 w-full" />
+                <MonkeytypeStatus className="h-auto min-h-0 w-full" />
+              </div>
             </div>
 
-            <div className="min-w-0">
-              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-neutral-800 xl:text-base">
-                <span className="flex flex-wrap items-center gap-x-2 gap-y-1 tracking-[0.04em]">
-                  <span className="size-2 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.16)]" />
-                  Full-stack software engineer
-                </span>
-              </p>
-              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
-                <h1 className="home-hero-title text-4xl leading-[0.95] font-extrabold tracking-[-0.045em] text-neutral-950 sm:text-5xl lg:text-[3.4rem] xl:text-[4.25rem] 2xl:text-[5rem]">
-                  Alfayad Shameer
-                </h1>
-                <nav aria-label="Social media" className="flex items-center gap-1 xl:gap-1.5">
-                  {socials.map(({ name, href, Icon }) => (
-                    <a
-                      key={name}
-                      href={href}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={name}
-                      className="inline-flex size-8 items-center justify-center rounded-full text-neutral-800 transition hover:bg-white hover:text-neutral-950 xl:size-10"
-                    >
-                      <Icon className="size-4 xl:size-5" aria-hidden />
-                    </a>
-                  ))}
-                </nav>
+            <div className="min-w-0 w-full flex-1">
+              <div className="hidden lg:block">
+                <IdentityHeading />
               </div>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-neutral-600 xl:text-base">
-                Full-stack software engineer from Alappuzha, Kerala, working in Bengaluru.{" "}
-                <a
-                  href="/about"
-                  className="font-medium text-neutral-950 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-950"
-                >
-                  Who is Alfayad Shameer?
-                </a>
+                Full-stack software engineer from Alappuzha, Kerala, working in Bengaluru.
               </p>
               <HeroLine />
 
@@ -151,22 +161,21 @@ export default async function Landing() {
             <span className="hidden text-neutral-300 lg:inline" aria-hidden>
               ·
             </span>
-            <a
-              href="https://hirefayad.vercel.app"
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium text-neutral-950 underline decoration-neutral-300 underline-offset-4 transition hover:decoration-neutral-950"
-            >
-              Hire me
-            </a>
+            <HireMe />
           </p>
         </div>
-        <div className="home-hero-company min-h-0 w-full lg:col-start-2 lg:row-start-1 lg:w-[380px] xl:w-[480px] 2xl:w-[560px]">
+        <div className="home-hero-company flex min-h-0 w-full min-w-0 flex-col gap-5 lg:col-start-2 lg:row-start-1">
           <CurrentCompany />
+          <TestimonialCard testimonials={testimonials} />
         </div>
       </section>
 
-      <SpotlightRow testimonials={testimonials} />
+      <SpotlightRow />
+
+      <div className="flex flex-col gap-3 lg:hidden">
+        <GithubActivity />
+        <MonkeytypeStatus />
+      </div>
 
       <FeaturedProjects />
 

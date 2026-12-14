@@ -16,7 +16,7 @@ export default async function CreateLinkPage() {
   const links = authed ? await listInviteLinks() : [];
 
   return (
-    <main className="min-h-screen overflow-y-auto px-6 py-10 sm:px-10">
+    <main className="overflow-y-auto px-6 pb-16 sm:px-10">
       <div className="mx-auto w-full max-w-xl">
         <h1 className="text-4xl leading-[0.95] font-extrabold tracking-[-0.045em] text-neutral-950">
           Create a link

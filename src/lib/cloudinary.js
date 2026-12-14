@@ -20,14 +20,14 @@ function looksLikeImage(bytes, type) {
   return true;
 }
 
-export async function uploadTestimonialPhoto(file) {
+export async function uploadImage(file, folder) {
   if (!file || typeof file.arrayBuffer !== "function" || file.size === 0) {
     return { error: "Add a photo.", status: 400 };
   }
   if (file.size > MAX_BYTES) {
     return { error: "Use a photo smaller than 4 MB.", status: 400 };
   }
-  if (!types[file.type]) {
+  if (!types[file.type] || file.type === "image/gif") {
     return { error: "Use a JPG, PNG, or WebP photo.", status: 400 };
   }
 
@@ -44,7 +44,6 @@ export async function uploadTestimonialPhoto(file) {
   }
 
   const timestamp = Math.floor(Date.now() / 1000);
-  const folder = "portfolio/testimonials";
   const signature = createHash("sha1")
     .update(`folder=${folder}&timestamp=${timestamp}${secret}`)
     .digest("hex");
@@ -71,5 +70,11 @@ export async function uploadTestimonialPhoto(file) {
     return { error: "Could not store that photo.", status: 502 };
   }
 
-  return { url: url.toString() };
+  return { url: url.toString(), id: data.public_id };
+}
+
+export async function uploadTestimonialPhoto(file) {
+  const uploaded = await uploadImage(file, "portfolio/testimonials");
+  if (uploaded.error) return uploaded;
+  return { url: uploaded.url };
 }

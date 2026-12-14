@@ -92,11 +92,11 @@ body::-webkit-scrollbar {
     min-height: 220px;
   }
 
-  .home-layout .spotlight-card {
+  .home-layout .spotlight-row .spotlight-card {
     padding: 1.25rem;
   }
 
-  .home-layout .card-label {
+  .home-layout .spotlight-row .card-label {
     font-size: 1rem;
   }
 
@@ -110,15 +110,15 @@ body::-webkit-scrollbar {
     line-height: 1.4;
   }
 
-  .home-layout .card-meta {
+  .home-layout .spotlight-row .card-meta {
     font-size: 0.95rem;
   }
 
-  .home-layout .card-stat {
+  .home-layout .spotlight-row .card-stat {
     font-size: 3rem;
   }
 
-  .home-layout .card-icon {
+  .home-layout .spotlight-row .card-icon {
     width: 1.5rem;
     height: 1.5rem;
   }
@@ -133,7 +133,7 @@ body::-webkit-scrollbar {
     height: 2.85rem;
   }
 
-  .home-layout .gh-chart {
+  .home-layout .spotlight-row .gh-chart {
     height: 4.5rem;
   }
 
@@ -156,11 +156,11 @@ body::-webkit-scrollbar {
 }
 
 @media (min-width: 1536px) and (min-height: 1000px) {
-  .home-layout .spotlight-card {
+  .home-layout .spotlight-row .spotlight-card {
     padding: 1.6rem;
   }
 
-  .home-layout .card-label {
+  .home-layout .spotlight-row .card-label {
     font-size: 1.15rem;
   }
 
@@ -172,15 +172,15 @@ body::-webkit-scrollbar {
     font-size: 1.125rem;
   }
 
-  .home-layout .card-meta {
+  .home-layout .spotlight-row .card-meta {
     font-size: 1rem;
   }
 
-  .home-layout .card-stat {
+  .home-layout .spotlight-row .card-stat {
     font-size: 3.75rem;
   }
 
-  .home-layout .card-icon {
+  .home-layout .spotlight-row .card-icon {
     width: 1.75rem;
     height: 1.75rem;
   }
@@ -190,7 +190,7 @@ body::-webkit-scrollbar {
     height: 3.25rem;
   }
 
-  .home-layout .gh-chart {
+  .home-layout .spotlight-row .gh-chart {
     height: 5.5rem;
   }
 
@@ -205,6 +205,63 @@ body::-webkit-scrollbar {
   .home-layout .projects-cut {
     padding-block: 1.6rem;
     padding-inline: 1.6rem 2.1rem;
+  }
+}
+
+/* Profile rail cards match the photo width, so they stay compact. */
+.home-layout .profile-rail .spotlight-card {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 0.8rem 0.85rem;
+  border-radius: 1.35rem;
+}
+
+.home-layout .profile-rail .card-stat {
+  font-size: 1.65rem;
+}
+
+.home-layout .profile-rail .card-label {
+  font-size: 0.92rem;
+}
+
+.home-layout .profile-rail .card-meta {
+  font-size: 0.68rem;
+}
+
+.home-layout .profile-rail .card-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.home-layout .profile-rail .gh-chart {
+  height: 2.15rem;
+}
+
+.home-layout .profile-rail .activity-label {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .home-layout .profile-rail .spotlight-card {
+    padding: 0.95rem 1rem;
+    border-radius: 1.5rem;
+  }
+
+  .home-layout .profile-rail .card-stat {
+    font-size: 1.9rem;
+  }
+
+  .home-layout .profile-rail .card-label {
+    font-size: 1rem;
+  }
+
+  .home-layout .profile-rail .card-meta {
+    font-size: 0.75rem;
+  }
+
+  .home-layout .profile-rail .gh-chart {
+    height: 2.5rem;
   }
 }
 

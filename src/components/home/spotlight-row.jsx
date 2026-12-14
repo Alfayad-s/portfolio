@@ -1,5 +1,3 @@
-import GithubActivity from "@/components/home/github-activity";
-import TestimonialCard from "@/components/home/testimonial-card";
 import UpworkProfile from "@/components/home/upwork-profile";
 import { ArrowRight, Database, FlaskConical, Smartphone } from "lucide-react";
 import Link from "next/link";
@@ -7,9 +5,9 @@ import { experiments } from "@/data/experiments";
 
 const latest = experiments[0];
 
-export default function SpotlightRow({ testimonials }) {
+export default function SpotlightRow() {
   return (
-    <div className="spotlight-row grid w-full gap-3 lg:min-h-[168px] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.95fr)_minmax(0,0.9fr)_minmax(0,0.85fr)] xl:min-h-[180px] xl:gap-4">
+    <div className="spotlight-row grid w-full gap-3 sm:grid-cols-2 lg:min-h-[168px] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] xl:min-h-[180px] xl:gap-4">
       <article className="spotlight-card flex min-h-[168px] items-stretch gap-3 overflow-hidden rounded-[24px] bg-white p-3 ring-1 ring-black/5 lg:h-full xl:min-h-[180px] xl:gap-4 xl:rounded-[28px] xl:p-4 2xl:gap-5 2xl:rounded-[32px] 2xl:p-5">
         <div className="flex min-w-0 flex-1 flex-col justify-center">
           <p className="card-label flex items-center gap-2 text-[13px] font-semibold text-neutral-950 xl:text-sm 2xl:text-base">
@@ -38,8 +36,6 @@ export default function SpotlightRow({ testimonials }) {
         )}
       </article>
 
-      <TestimonialCard testimonials={testimonials} />
-      <GithubActivity />
       <UpworkProfile />
     </div>
   );

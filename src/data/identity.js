@@ -39,6 +39,13 @@ export const identity = {
   ],
   work: [
     {
+      name: "MacFlow",
+      href: "/projects/macflow",
+      live: "https://macflow.clawdage.com",
+      summary:
+        "Native macOS utility for Apple silicon, with Dynamic Island widgets, trackpad gestures, and a Next.js product site.",
+    },
+    {
       name: "HybridPro",
       href: "/projects/hybridpro",
       live: "https://hybridpro.in",
@@ -96,7 +103,7 @@ export const identityFaqs = [
   {
     question: "What does Alfayad Shameer build?",
     answer:
-      "He builds web platforms, mobile apps and backend systems. Public case studies include HybridPro (hybridpro.in) and ZyVault. At Codeteak he worked on Yaadro, a supermarket delivery platform.",
+      "He builds web platforms, mobile apps, Mac apps and backend systems. Public case studies include MacFlow (macflow.clawdage.com), HybridPro (hybridpro.in) and ZyVault. At Codeteak he worked on Yaadro, a supermarket delivery platform.",
   },
   {
     question: "What is the official website of Alfayad Shameer?",

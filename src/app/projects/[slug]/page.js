@@ -1,4 +1,5 @@
 import HybridproDetail from "@/components/home/hybridpro-detail";
+import MacflowDetail from "@/components/home/macflow-detail";
 import ZyvaultDetail from "@/components/home/zyvault-detail";
 import DynamicIsland from "@/components/smoothui/dynamic-island";
 import { getAllProjects, getProjectBySlug } from "@/data/projectsData";
@@ -41,6 +42,23 @@ function ProjectFonts({ slug }) {
     );
   }
 
+  if (slug === "macflow") {
+    return (
+      <>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
+      </>
+    );
+  }
+
   if (slug === "zyvault") {
     return (
       <>
@@ -68,11 +86,13 @@ export default async function ProjectPage({ params }) {
 
   const jsonLdBlocks = getProjectJsonLd(project);
   const Detail =
-    slug === "hybridpro"
-      ? HybridproDetail
-      : slug === "zyvault"
-        ? ZyvaultDetail
-        : null;
+    slug === "macflow"
+      ? MacflowDetail
+      : slug === "hybridpro"
+        ? HybridproDetail
+        : slug === "zyvault"
+          ? ZyvaultDetail
+          : null;
 
   if (!Detail) notFound();
 

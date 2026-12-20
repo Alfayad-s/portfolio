@@ -105,7 +105,7 @@ export default function HeroLine() {
       </div>
 
       <p className="mt-3 text-sm leading-relaxed text-neutral-600 xl:text-base">
-        I built HybridPro and ZyVault using Next.js, NestJS, Flutter and PostgreSQL.
+        I built MacFlow in Swift, and HybridPro and ZyVault with Next.js, NestJS, Flutter and PostgreSQL.
         My work spans TypeScript, REST APIs, multi-tenant SaaS and AWS deployments.
       </p>
     </div>

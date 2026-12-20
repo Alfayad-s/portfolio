@@ -26,6 +26,7 @@ Codeteak team page: https://www.codeteak.com/about
 He works on-site in Bengaluru at Codeteak (https://codeteak.com) as a senior full-stack developer. Services: web development, mobile app development, UI/UX, API development, AI integration, and product builds for startups and small businesses — available from Bengaluru and remote.
 
 Projects:
+- MacFlow case study: https://alfayad.clawdage.com/projects/macflow — Live: https://macflow.clawdage.com
 - HybridPro case study: https://alfayad.clawdage.com/projects/hybridpro — Live: https://hybridpro.in
 - ZyVault case study: https://alfayad.clawdage.com/projects/zyvault — Live: https://zyvault.clawdage.com
 - Yaadro: https://yaadro.ae

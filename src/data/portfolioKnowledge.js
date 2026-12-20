@@ -94,6 +94,7 @@ export function getPortfolioSystemPrompt() {
 ${projectsList}
 
 Key projects to mention when relevant:
+- **MacFlow** — https://macflow.clawdage.com — Native macOS utility for Apple silicon (Swift and SwiftUI). Dynamic Island widgets, trackpad gestures, file shelf, clipboard history, focus timer. Product site: Next.js. Developer preview, not notarized. Detail page: https://alfayad.clawdage.com/projects/macflow
 - **HybridPro** — https://hybridpro.in — Marketing site (Next.js) plus Flutter gym workout tracker for Android and iOS. Backend: Nest.js, Supabase, Redis, PostgreSQL. Covers coaching, workouts, meals/macros, progress photos, chat, and subscriptions for Hybrid Pro (Bengaluru + online). Detail page: https://alfayad.clawdage.com/projects/hybridpro
 - **ZyVault** — https://zyvault.clawdage.com — Android expense tracker you talk to (Flutter). Backend: Nest.js, PostgreSQL, Redis, Supabase. Product site: Next.js. Voice/chat spends, UPI/SMS capture on-device, budgets, goals, offline sync. Not a bank; download from the site. Detail page: https://alfayad.clawdage.com/projects/zyvault
 - When asked about company work (not personal projects), you may still mention Codeteak (https://codeteak.com) and Yaadro (https://yaadro.ae) under Experience.

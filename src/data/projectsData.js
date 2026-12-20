@@ -1,5 +1,106 @@
 export const projectsData = [
   {
+    id: 3,
+    slug: "macflow",
+    title: "MacFlow",
+    subtitle: "Trackpad gestures and a smarter Mac notch",
+    description:
+      "Native macOS utility for Apple silicon — Dynamic Island widgets, trackpad gestures, a file shelf, clipboard history, and everyday Mac controls in one app.",
+    seoTitle: "MacFlow Case Study — macOS Notch Utility and Trackpad Gestures",
+    seoDescription:
+      "Case study: Alfayad Shameer built MacFlow — a native Swift and SwiftUI macOS utility for Apple silicon with Dynamic Island widgets, trackpad gestures, a file shelf, clipboard history, and a Next.js product site.",
+    keywords: [
+      "MacFlow",
+      "MacFlow case study",
+      "macOS notch utility",
+      "Dynamic Island macOS",
+      "trackpad gestures Mac",
+      "Swift SwiftUI Mac app",
+      "Apple silicon utility",
+      "Alfayad Shameer projects",
+      "macOS file shelf clipboard",
+    ],
+    image: "/projects/macflow/thumbnail.png",
+    imageWidth: 2752,
+    imageHeight: 1536,
+    gallery: ["/projects/macflow/thumbnail.png"],
+    tone: "light",
+    fallbackIcon: "Laptop",
+    gradient: "from-neutral-100 to-white",
+    badge: "LIVE",
+    badgeColor: "bg-neutral-900",
+    link: "https://macflow.clawdage.com",
+    technologies: ["Swift", "SwiftUI", "macOS", "Next.js"],
+    status: "live",
+    overview:
+      "MacFlow is a native macOS utility for Apple silicon, running on macOS 13 or later. I built the Swift and SwiftUI app and the Next.js product site. It brings widgets to the notch or menu bar, turns the trackpad into a control surface, and keeps a file shelf, clipboard history, focus timer, media controls, and system tools in one place. The Mac app runs without an account, ads, or tracking. Clipboard history and files stay on the Mac. Version 1.0.0 is a developer preview and is not notarized.",
+    challenges: [
+      "Putting everyday Mac controls in the notch without getting in the way of normal use",
+      "Turning trackpad edges, corners, and taps into reliable actions with haptics",
+      "Keeping clipboard history and held files on the Mac",
+      "Shipping a developer preview that people can install from the product site",
+    ],
+    solutions: [
+      "Built a native Swift and SwiftUI app with widgets that open from the notch or menu bar",
+      "Added edge slides for brightness and volume, plus hot corners, taps, and per-app exclusions",
+      "Stored clipboard history locally, off by default, with app exclusions and retention the user controls",
+      "Published the Next.js product site at macflow.clawdage.com with download and install steps",
+    ],
+    features: [
+      "Dynamic Island widgets on the notch or menu bar, including Macs without a notch",
+      "Trackpad edge slides for brightness and volume, with the cursor frozen while sliding",
+      "File shelf that holds file references so originals are never moved",
+      "Searchable clipboard history and snippets, stored locally when enabled",
+      "Focus timer, calendar and reminders, scratchpad, and tasks",
+      "Media controls, shortcuts, CPU and memory, battery, and AirPods charge",
+      "Local tools for JSON, Base64, URL encoding, and Unix timestamps",
+      "No account, ads, or tracking; features and permissions can be switched off",
+    ],
+    faq: [
+      {
+        question: "What is MacFlow?",
+        answer:
+          "A native macOS utility for Apple silicon. It adds Dynamic Island widgets to the notch or menu bar, trackpad gestures for brightness and volume, a file shelf, clipboard history, a focus timer, and other everyday Mac controls in one app.",
+      },
+      {
+        question: "Which Macs can run MacFlow?",
+        answer:
+          "Apple silicon Macs running macOS 13.0 or later. Intel Macs are not supported. The island also works on displays without a notch, using the menu bar area.",
+      },
+      {
+        question: "What permissions does MacFlow need?",
+        answer:
+          "Keyboard actions and window switching may require Accessibility. Calendar, Reminders, Bluetooth, and audio access depend on the features you turn on. Every feature can be switched off.",
+      },
+      {
+        question: "Where is clipboard history stored?",
+        answer:
+          "History is off by default. If enabled, entries stay on the Mac. You can exclude apps, set an expiry, and clear the history. Clipboard history and files never leave the Mac.",
+      },
+      {
+        question: "Does MacFlow need an account?",
+        answer: "No. The Mac app runs without an account, ads, or tracking.",
+      },
+      {
+        question: "Is MacFlow affiliated with Apple?",
+        answer:
+          "No. MacFlow is an independent app and is not affiliated with or endorsed by Apple. Mac, MacBook, and macOS are trademarks of Apple Inc.",
+      },
+      {
+        question: "Where can I see it live?",
+        answer: "https://macflow.clawdage.com",
+      },
+    ],
+    results: [
+      "Live product site at https://macflow.clawdage.com",
+      "Developer preview 1.0.0 for Apple silicon and macOS 13 or later",
+      "Native app in Swift and SwiftUI, with a Next.js product site",
+    ],
+    duration: "2026",
+    role: "macOS and Product Developer",
+    year: "2026",
+  },
+  {
     id: 1,
     slug: "hybridpro",
     title: "HybridPro",

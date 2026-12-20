@@ -229,6 +229,7 @@ export default function RootLayout({ children }) {
       "Docker",
       "CI/CD",
       "Yaadro",
+      "MacFlow",
       "HybridPro",
       "ZyVault",
     ],

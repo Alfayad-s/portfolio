@@ -138,13 +138,16 @@ export function getProjectJsonLd(project) {
     description: project.overview || project.description,
     url: pageUrl,
     image: imageUrl,
-    applicationCategory: "BusinessApplication",
+    applicationCategory:
+      project.slug === "macflow" ? "UtilitiesApplication" : "BusinessApplication",
     operatingSystem:
       project.slug === "zyvault"
         ? "Android"
         : project.slug === "hybridpro"
           ? "Android, iOS, Web"
-          : "Web",
+          : project.slug === "macflow"
+            ? "macOS"
+            : "Web",
     offers: project.link
       ? {
           "@type": "Offer",
@@ -207,7 +210,7 @@ export function getProjectsItemListJsonLd(projects) {
     "@id": `${SITE}/#projects-list`,
     name: "Featured projects by Alfayad Shameer",
     description:
-      "Selected full-stack and mobile products built by Alfayad Shameer, including HybridPro and ZyVault.",
+      "Selected products built by Alfayad Shameer, including MacFlow, HybridPro and ZyVault.",
     numberOfItems: projects.length,
     itemListElement: projects.map((project, index) => ({
       "@type": "ListItem",

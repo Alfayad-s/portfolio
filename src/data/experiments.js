@@ -27,6 +27,7 @@ export const experiments = [
     related: [
       { href: "/projects/zyvault", title: "ZyVault", description: "A real expense tracker with voice input, local records and offline access." },
       { href: "/projects/hybridpro", title: "HybridPro", description: "A Flutter coaching app for logging workouts, meals and progress." },
+      { href: "/projects/macflow", title: "MacFlow", description: "A native macOS utility for the notch, trackpad gestures and everyday Mac controls." },
     ],
   },
 ].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.slug.localeCompare(b.slug));

@@ -35,6 +35,11 @@ Web apps, mobile apps, and AI products. Stack: JavaScript, TypeScript, React, Re
 
 ## Projects
 
+### MacFlow
+- Case study: https://alfayad.clawdage.com/projects/macflow
+- Live product: https://macflow.clawdage.com
+- Stack: Swift, SwiftUI, macOS, Next.js
+
 ### HybridPro
 - Case study: https://alfayad.clawdage.com/projects/hybridpro
 - Live product: https://hybridpro.in
